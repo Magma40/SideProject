@@ -1,156 +1,76 @@
 #include "ActionStack/AnimModelActionStack/ArmActionStack.h"
 
-#include "AnimModelActionStack.h"
 #include "ArmActions/ActionArmMovingMovement.h"
-#include "ArmActions/ActionArmJumpingMovement.h"
-#include "ArmActions/ActionArmToHolster.h"
-#include "ArmActions/ActionArmWave.h"
-#include "ArmActions/ActionArmPoint.h"
-#include "ArmActions/ActionArmHandHolding.h"
-#include "ArmActions/ActionArmHandToLocation.h"
-#include "Core/Subsystems/AnimationCurveSubsystem.h"
-#include "Player/BaseInteractableCharacter.h"
 #include "ProcedualAnimation/MoveArm.h"
-#include "WorldObjects/PlayerCamera.h"
+#include "ProcedualAnimation/MovingModel.h"
 
-void UArmActionStack::AddMovingAction()
+void UArmActionStack::Init(const TArray<TInstancedStruct<FActionDependency>>& Dependencies)
 {
-	check(IsValid(Arm));
+	Super::Init(Dependencies);
+
+	const USceneComponent* Outer = Cast<USceneComponent>(GetOuter());
 	
-	UActionArmMovingMovement* ArmsDefaultMovement = 
-		CreateAction<UActionArmMovingMovement>(this, 
-		Arm);
+	if (!IsValid(Outer))
+	{
+		UE_LOG(ActionStackLogCategory, Error, TEXT("%s::Init() - Could not find Outer"), *GetName());
+		
+		return;
+	}
+
+	const AActor* Owner = Outer->GetOwner();
 	
-	PushAction(*ArmsDefaultMovement);
+	if (!IsValid(Owner))
+	{
+		UE_LOG(ActionStackLogCategory, Error, TEXT("%s::Init() - Could not find Owner"), *GetName());
+		
+		return;
+	}
+	
+	UMovingModel* MovingModel = UMovingModel::GetMovingModel(Owner);
+	
+	Joints = MovingModel->GetJoints(this);
+	Limbs = MovingModel->GetLimbs(this);
 }
 
-void UArmActionStack::AddJumpingAction()
+void UArmActionStack::InitializeBaseActions()
 {
-	check(IsValid(OwnerCharacter));
-	check(IsValid(Arm));
+	Super::InitializeBaseActions();
 	
-	UActionArmJumpingMovement* ArmsJumpingMovement = 
-		CreateAction<UActionArmJumpingMovement>(this, 
-		OwnerCharacter,
-		Arm);
+	USceneComponent* Outer = Cast<USceneComponent>(GetOuter());
 	
-	PushAction(*ArmsJumpingMovement);
-}
+	if (!IsValid(Outer))
+	{
+		UE_LOG(ActionStackLogCategory, Error, TEXT("%s::InitializeBaseActions() - Could not find Outer"), *GetName())
+		
+		return;
+	}
+	
+	AActor* Owner = Outer->GetOwner();
+	
+	if (!IsValid(Owner))
+	{
+		UE_LOG(ActionStackLogCategory, Error, TEXT("%s::InitializeBaseActions() - Could not find Owner"), *GetName())
+		
+		return;
+	}
+	
+	UMoveArm* Arm = NewObject<UMoveArm>(
+		Owner, 
+		NAME_None, 
+		RF_Transactional);
 
-void UArmActionStack::AddHolsterAction()
-{
-	check(IsValid(OwnerCharacter));
-	check(IsValid(Arm));
-	check(IsValid(BackHolsterRef));
-	check(IsValid(AnimSubsystem));
-
-	UActionArmToHolster* ArmsToHolster = 
-		CreateAction<UActionArmToHolster>(this, 
-		OwnerCharacter,
-		Arm, 
-		BackHolsterRef, 
-		AnimSubsystem,
-		HolsterPlayRate);
+	Owner->AddInstanceComponent(Arm);
+	Arm->SetupAttachment(Outer);
 	
-	PushAction(*ArmsToHolster);
-}
-
-void UArmActionStack::AddWaveAction()
-{
-	check(IsValid(OwnerCharacter));
-	check(IsValid(Arm));
-	check(IsValid(AnimSubsystem));
-
-	UActionArmWave* ArmsWave = 
-		CreateAction<UActionArmWave>(this, 
-		OwnerCharacter,
-		Arm, 
-		AnimSubsystem,
-		WavePlayRate);
+	Arm->RegisterComponent();
 	
-	PushAction(*ArmsWave);
-}
-
-void UArmActionStack::AddPointingAction(const FVector& InPointingAtLocation)
-{
-	check(IsValid(OwnerCharacter));
-	check(IsValid(Arm));
-	check(IsValid(AnimSubsystem));
-	check(IsValid(PlayerCamera));
+	TArray<USceneComponent*> SceneLimbs;
+	for (UJoint* sc : Joints)
+	{
+		SceneLimbs.Add(Cast<USceneComponent>(sc));
+	}
 	
-	UActionArmPoint* ArmsPoint = 
-		CreateAction<UActionArmPoint>(this,
-		OwnerCharacter, 
-		Arm,
-		AnimSubsystem,
-		PlayerCamera,
-		InPointingAtLocation,
-		PointPlayRate);
+	Arm->SetArm(SceneLimbs);
 	
-	PushAction(*ArmsPoint);
-}
-
-void UArmActionStack::AddHandHoldingAction(const FVector& InOtherHandLocation)
-{
-	check(IsValid(OwnerCharacter));
-	check(IsValid(Arm));
-	check(IsValid(AnimSubsystem));
-	
-	UActionArmHandHolding* ArmsHandHolding = 
-		CreateAction<UActionArmHandHolding>(this, 
-		OwnerCharacter,
-		Arm,
-		AnimSubsystem, 
-		InOtherHandLocation, 
-		HandHoldingPlayRate);
-	
-	PushAction(*ArmsHandHolding);
-}
-
-void UArmActionStack::AddHandToLocation( const FVector& InToLocation)
-{
-	check(IsValid(OwnerCharacter));
-	check(IsValid(Arm));
-	check(IsValid(AnimSubsystem));
-	
-	UActionArmHandToLocation* HandToLocation = 
-		CreateAction<UActionArmHandToLocation>(this, 
-		OwnerCharacter, 
-		Arm,
-		AnimSubsystem, 
-		InToLocation,
-		HandToLocationPlayRate);
-	
-	PushAction(*HandToLocation);
-}
-
-void UArmActionStack::HandlePointingAtAction()
-{
-	// const FVector PointingLocationRef = PointAction->GetPointingLocation();
-	// 	
-	// if (IsValid(PointAction->GetActorPointedAt()) && 
-	// 	Cast<AInteractableItemBase>(PointAction->GetActorPointedAt()))
-	// {
-	// 	const AInteractableItemBase* Interaction = Cast<AInteractableItemBase>(PointAction->GetActorPointedAt());
-	// 		
-	// 	OwnerCompanion->GetCompanionActionStack()->OnAddActionPickUp();
-	// 	OwnerCompanion->GetCompanionActionStack()->OnAddActionMoveTo(Interaction->GetActorLocation(), false);
-	// }
-	// else if (IsValid(PointAction->GetActorPointedAt()) && 
-	// 		Cast<UInteractionBehaviour>(GenericCalls::FindChildComponentByClass<UInteractionBehaviour>(PointAction->GetActorPointedAt())))
-	// {
-	// 	const UInteractionBehaviour* Interaction = Cast<UInteractionBehaviour>( GenericCalls::FindChildComponentByClass<UInteractionBehaviour>(PointAction->GetActorPointedAt()));
-	// 		
-	// 	OwnerCompanion->GetCompanionActionStack()->OnAddTryToInteractWithWorld();
-	// 	OwnerCompanion->GetCompanionActionStack()->OnAddActionMoveTo(Interaction->GetComponentLocation(), false);
-	// 		
-	// 	Cast<ACompanionPawn>(OwnerCompanion)->SetLastKnownInteractionBehaviour(Cast<UInteractionBehaviour>( GenericCalls::FindChildComponentByClass<UInteractionBehaviour>(PointAction->GetActorPointedAt())));
-	// }
-	// else
-	// {
-	// 	OwnerCompanion->GetCompanionActionStack()->OnAddActionMoveTo(PointingLocationRef, true);
-	
-	//OwnerCompanion->GetCompanionActionStack()->OnAddActionMoveTo(OwnerCharacter->GetActorLocation(), false);
-
-	// }
+	PushAction(UActionArmMovingMovement::StaticClass());
 }

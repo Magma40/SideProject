@@ -121,7 +121,7 @@ void ASwitchCameraPointActor::PositiveOverlapBegin(UPrimitiveComponent* Overlapp
 	// 	CameraActionStack->RemoveAction(ActionRef);
 	// }
 	
-	CameraActionStack->PushToCameraPointAction(CameraPoint_L, PlayRate);
+	//CameraActionStack->PushToCameraPointAction(CameraPoint_L, PlayRate);
 	
 	CompanionPawn->SetNewRespawnPoint(CameraPoint_L->CompanionRoomSpawnPoint);
 	
@@ -201,7 +201,7 @@ void ASwitchCameraPointActor::NegativeOverlapBegin(UPrimitiveComponent* Overlapp
 	// 	CameraActionStack->RemoveAction(ActionRef);
 	// }
 	
-	CameraActionStack->PushToCameraPointAction(CameraPoint_R, PlayRate);
+	//CameraActionStack->PushToCameraPointAction(CameraPoint_R, PlayRate);
 	
 	CompanionPawn->SetNewRespawnPoint(CameraPoint_R->CompanionRoomSpawnPoint);
 	

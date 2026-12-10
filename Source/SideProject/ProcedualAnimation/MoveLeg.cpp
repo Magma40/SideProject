@@ -1,5 +1,4 @@
 #include "ProcedualAnimation/MoveLeg.h"
-#include "Tools/GenericCalls.h"
 
 UMoveLeg::UMoveLeg()
 {
@@ -8,31 +7,19 @@ UMoveLeg::UMoveLeg()
 
 void UMoveLeg::Init()
 {
-	LegParts.Empty();
 	OtherLegs.Empty();
 	
-	LegParts.Add(this);
-
-	//Get Knee
-	LegParts.Add(GenericCalls::FindChildByPrefix(this, TEXT("Knee_")));
+	AActor* Owner = GetOwner();
 	
-	if (!IsValid(LegParts.Last()))
+	if (!IsValid(Owner))
 	{
-		UE_LOG(LogTemp, Error, TEXT("%s:Init - Knee_ not found or wrong type"),  *StaticClass()->GetName());
-		return;
-	}
-
-	//Get Foot
-	LegParts.Add(GenericCalls::FindChildByPrefix(LegParts.Last(), TEXT("Foot_")));
-	
-	if (!IsValid(LegParts.Last()))
-	{
-		UE_LOG(LogTemp, Error, TEXT("%s:Init - Foot_ not found or wrong type"),  *StaticClass()->GetName());
 		return;
 	}
 
 	//Get Other Leg
-	const TArray<USceneComponent*> OtherComponents = GenericCalls::FindChildrenByPrefix(GetOwner(), TEXT("UpperLeg_"));
+	TArray<UMoveLeg*> OtherComponents;
+
+	Owner->GetComponents<UMoveLeg>(OtherComponents);
 	
 	for (USceneComponent* Child : OtherComponents)
 	{
@@ -56,7 +43,9 @@ void UMoveLeg::TickComponent(const float DeltaTime,
 {
 	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
 	
-	UpdateIK(DeltaTime);
+	//Init();
+	
+	//UpdateIK(DeltaTime);
 }
 
 //Update the step animation

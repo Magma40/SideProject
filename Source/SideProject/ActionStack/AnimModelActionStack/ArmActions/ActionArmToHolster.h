@@ -15,20 +15,6 @@ class SIDEPROJECT_API UActionArmToHolster : public UAction
 	
 	//FUNCTIONS:
 public:
-	//Typed initialization called by the templated factory.
-	virtual void Init(ABaseInteractableCharacter* InOwnerCharacter,
-		UMoveArm* InMoveArm, 
-		USceneComponent* InBackHolster,
-		UAnimationCurveSubsystem* InAnimSubsystem, 
-		const float InPlayRate)
-	{
-		OwnerCharacter = InOwnerCharacter;
-		MoveArmRef = InMoveArm;
-		BackHolsterRef = InBackHolster;
-		AnimSubsystem = InAnimSubsystem;
-		PlayRate = InPlayRate;
-	}
-	
 	virtual void OnBegin(bool bFirstTime) override;
 	
 	virtual void OnUpdate(float DeltaTime) override;
@@ -36,6 +22,9 @@ public:
 	virtual void OnEnd() override;
 	
 	virtual bool IsDone() const override;
+	
+protected:
+	virtual void Init(TInstancedStruct<FActionDependency>& Dependency) override;
 
 	//FIELDS:
 private:
@@ -45,6 +34,7 @@ private:
 	UPROPERTY(Transient)
 	TObjectPtr<UMoveArm> MoveArmRef = nullptr;
 	
+	//TODO: Declare this as class
 	UPROPERTY(Transient)
 	TObjectPtr<USceneComponent> BackHolsterRef = nullptr;
 	

@@ -17,25 +17,14 @@ class SIDEPROJECT_API UActionToCameraPoint : public UAction
 	
 	//FUNCTIONS:
 public:
-	//Typed initialization called by the templated factory.
-	void Init(APlayerCamera* InPlayerCamera,
-		ACameraPoint* InNewCameraPoint,
-		UAnimationCurveSubsystem* InAnimSubsystem,
-		ACameraManagerMain* InCameraManager,
-		const float InPlayRate)
-	{
-		PlayerCamera = InPlayerCamera;
-		NewCameraPoint = InNewCameraPoint;
-		AnimSubsystem = InAnimSubsystem;
-		CameraManager = InCameraManager;
-		PlayRate = InPlayRate;
-	}
-	
 	virtual void OnBegin(bool bFirstTime) override;
 	
 	virtual void OnUpdate(float DeltaTime) override;
 	
 	virtual bool IsDone() const override;
+	
+protected:
+	virtual void Init(TInstancedStruct<FActionDependency>& Dependency) override;
 	
 	//FIELDS:
 private:

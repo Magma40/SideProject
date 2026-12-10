@@ -1,6 +1,21 @@
 #include "ActionStack/AnimModelActionStack/LegActions/ActionLegMovingMovement.h"
 #include "ProcedualAnimation/MoveLeg.h"
 
+void UActionLegMovingMovement::Init(TInstancedStruct<FActionDependency>& Dependency)
+{
+	Super::Init(Dependency);
+	
+	FActionDependency& MutableDependency = Dependency.GetMutable();
+	
+	for (UObject* DependencyOBJ : MutableDependency.ActionDependencies)
+	{
+		if (UMoveLeg* FoundLeg = Cast<UMoveLeg>(DependencyOBJ))
+		{
+			MoveLegsRef.Add(FoundLeg);
+		}
+	}
+}
+
 void UActionLegMovingMovement::OnBegin(const bool bFirstTime)
 {
 	Super::OnBegin(bFirstTime);
@@ -20,6 +35,7 @@ void UActionLegMovingMovement::OnUpdate(const float DeltaTime)
 	Super::OnUpdate(DeltaTime);
 	
 	check(!MoveLegsRef.IsEmpty());
+	return;
 
 	//Update each leg
 	 for (UMoveLeg* Leg : MoveLegsRef)

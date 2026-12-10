@@ -1,7 +1,39 @@
 #include "ActionStack/AnimModelActionStack/ArmActions/ActionArmPoint.h"
 #include "Core/Subsystems/AnimationCurveSubsystem.h"
 #include "ProcedualAnimation/MoveArm.h"
-#include "Components/StaticMeshComponent.h"
+#include "Player/BaseInteractableCharacter.h"
+#include "WorldObjects/Camera/PlayerCamera.h"
+
+void UActionArmPoint::Init(TInstancedStruct<FActionDependency>& Dependency)
+{
+	Super::Init(Dependency);
+	
+	FActionInterpolationDependency* MutableDependency = Dependency.GetMutablePtr<FActionInterpolationDependency>();
+	
+	for (UObject* DependencyOBJ : MutableDependency->ActionDependencies)
+	{
+		if (ABaseInteractableCharacter* FoundCharacter = Cast<ABaseInteractableCharacter>(DependencyOBJ))
+		{
+			OwnerCharacter = FoundCharacter;
+		}
+		else if (UMoveArm* FoundArm = Cast<UMoveArm>(DependencyOBJ))
+		{
+			MoveArmRef = FoundArm;
+		}
+		else if (UAnimationCurveSubsystem* FoundSubsystem = Cast<UAnimationCurveSubsystem>(DependencyOBJ))
+		{
+			AnimSubsystem = FoundSubsystem;
+		}
+		else if (APlayerCamera* FoundCamera = Cast<APlayerCamera>(DependencyOBJ))
+		{
+			PlayerCamera = FoundCamera;
+		}
+	}
+	
+	AnimTransforms = MutableDependency->ActionTransforms;
+	
+	PlayRate = MutableDependency->ActionPlayRate;
+}
 
 void UActionArmPoint::OnUpdate(float DeltaTime) 
 {

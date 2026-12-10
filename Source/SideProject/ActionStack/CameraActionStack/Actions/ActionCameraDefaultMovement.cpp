@@ -1,16 +1,54 @@
 #include "ActionStack/CameraActionStack/Actions/ActionCameraDefaultMovement.h"
 #include "EnhancedInputComponent.h"
 #include "EnhancedPlayerInput.h"
-#include "ActionStack/CameraActionStack/CameraActionStack.h"
+#include "Core/BezierCurve/BezierCurve.h"
+#include "Core/BezierCurve/BezierCurvePreviewComponent.h"
 #include "GameFramework/InputDeviceSubsystem.h"
 #include "GameFramework/InputSettings.h"
 #include "Player/MainCharacter.h"
-#include "Public/CameraPoint.h"
-#include "WorldObjects/PlayerCamera.h"
+#include "WorldObjects/Camera/CameraManagerMain.h"
+#include "WorldObjects/Camera/CameraMovementCurve.h"
+#include "WorldObjects/Camera/PlayerCamera.h"
+
+void UActionCameraDefaultMovement::Init(TInstancedStruct<FActionDependency>& Dependency)
+{
+	Super::Init(Dependency);
+	
+	FActionDependency& MutableDependency = Dependency.GetMutable();
+	
+	for (UObject* DependencyOBJ : MutableDependency.ActionDependencies)
+	{
+		if (AMainCharacter* FoundCharacter = Cast<AMainCharacter>(DependencyOBJ))
+		{
+			OwnerCharacter = FoundCharacter;
+		}
+		else if (APlayerCamera* FoundCamera = Cast<APlayerCamera>(DependencyOBJ))
+		{
+			PlayerCamera = FoundCamera;
+		}
+		else if (APlayerController* FoundPlayerController = Cast<APlayerController>(DependencyOBJ))
+		{
+			PlayerController = FoundPlayerController;
+		}
+		else if (UInputDeviceSubsystem* FoundInputSubsystem = Cast<UInputDeviceSubsystem>(DependencyOBJ))
+		{
+			InputDeviceSubsystem = FoundInputSubsystem;
+		}
+		else if (ACameraManagerMain* FoundCameraManager = Cast<ACameraManagerMain>(DependencyOBJ))
+		{
+			CameraManager = FoundCameraManager;
+		}
+	}
+}
 
 void UActionCameraDefaultMovement::OnBegin(const bool bFirstTime)
 {
 	Super::OnBegin(bFirstTime);
+	
+	check(IsValid(PlayerController));
+	check(IsValid(PlayerCamera));
+	
+	PlayerController->SetViewTarget(PlayerCamera);
 	
 	check(IsValid(OwnerCharacter));
 
@@ -21,70 +59,90 @@ void UActionCameraDefaultMovement::OnBegin(const bool bFirstTime)
 	check(IsValid(Input));
 
 	Input->BindAction(OwnerCharacter->GetLookAction(), ETriggerEvent::Triggered, this, &UActionCameraDefaultMovement::LimitLookRangeForCamera);
-	Input->BindAction(OwnerCharacter->GetMoveAction(), ETriggerEvent::Triggered, this, &UActionCameraDefaultMovement::LimitMoveRangeForCamera);
+}
+
+void UActionCameraDefaultMovement::OnUpdate(float DeltaTime)
+{
+	UAction::OnUpdate(DeltaTime);
+	
+	LimitMoveRangeForCamera();
 }
 
 void UActionCameraDefaultMovement::LimitLookRangeForCamera(const FInputActionValue& Value)
 {
-	check(IsValid(PlayerCamera));
 	check(IsValid(PlayerController));
 	check(IsValid(InputDeviceSubsystem));
 	
-	const FRotator CameraRotation = PlayerCamera->GetActorRotation();
-	const FRotator StartTransformRotation = PlayerCamera->GetStartCameraTransform().GetRotation().Rotator();
-	FVector2D MovementVector = Value.Get<FVector2D>();
+	FVector2D LookInput = Value.Get<FVector2D>();
 
-	//If Player using is a gamepad, invert Y 
-    const FPlatformUserId UserId = PlayerController->GetPlatformUserId();
-    const FHardwareDeviceIdentifier DeviceIdentifier = InputDeviceSubsystem->GetMostRecentlyUsedHardwareDevice(UserId);
-	
-    if (DeviceIdentifier.PrimaryDeviceType == EHardwareDevicePrimaryType::Gamepad)
-    {
-    	MovementVector.Y *= -1.f;
-    }
+	//Check if player is using controller, if so, invert look input Y.
+	//Note that this should probably be done through input mapping in blueprint.
+	const FPlatformUserId UserId = PlayerController->GetPlatformUserId();
+	const FHardwareDeviceIdentifier Device =
+		InputDeviceSubsystem->GetMostRecentlyUsedHardwareDevice(UserId);
 
-	//Calculate new rotation for camera
-	const float DesiredPitch = CameraRotation.Pitch + MovementVector.Y * GetWorld()->GetDeltaSeconds() * 50.0f;
-	const float DesiredYaw   = CameraRotation.Yaw   + MovementVector.X * GetWorld()->GetDeltaSeconds() * 50.0f;
+	if (Device.PrimaryDeviceType == EHardwareDevicePrimaryType::Gamepad)
+	{
+		LookInput.Y *= -1.0f;
+	}
 
-	float PitchDelta = FMath::FindDeltaAngleDegrees(StartTransformRotation.Pitch, DesiredPitch);
-	float YawDelta   = FMath::FindDeltaAngleDegrees(StartTransformRotation.Yaw, DesiredYaw);
+	//Retains existing sensitivity and input scaling.
+	const float Step = 50.0f * GetWorld()->GetDeltaSeconds();
 
-	//Clamp rotation so camera has limited range
-	PitchDelta = FMath::Clamp(PitchDelta, -RotationLimit, RotationLimit);
-	YawDelta   = FMath::Clamp(YawDelta,   -RotationLimit, RotationLimit);
+	LookYawOffset = FMath::Clamp(
+		LookYawOffset + LookInput.X * Step, 
+		-RotationLimit, 
+		RotationLimit);
 
-	//Apply new rotation
-	const FRotator LimitedRotation(
-		StartTransformRotation.Pitch + PitchDelta, 
-		StartTransformRotation.Yaw   + YawDelta, 
-		StartTransformRotation.Roll);
-	
-	PlayerCamera->SetActorRelativeRotation(LimitedRotation);
+	LookPitchOffset = FMath::Clamp(
+		LookPitchOffset + LookInput.Y * Step, 
+		-RotationLimit, 
+		RotationLimit);
 }
 
 void UActionCameraDefaultMovement::LimitMoveRangeForCamera()
 {
+	check(IsValid(CameraManager));
+	check(IsValid(OwnerCharacter));
 	check(IsValid(PlayerCamera));
+
+	const ACameraMovementCurve* CurveActor = CameraManager->GetCurrentCameraMovementCurve();
 	
-	const ACameraPoint* CurrentPoint = PlayerCamera->GetCurrentCameraPoint();
-	check(IsValid(PlayerCamera));
+	if (!IsValid(CurveActor))
+	{
+		return;
+	}
 
-    const FTransform BaseTransform = PlayerCamera->GetStartCameraTransform();
-	const FVector BaseLocation = BaseTransform.GetLocation();
+	const FTransform CurveToWorld =
+		CurveActor->GetBezierCurvePreviewComponent()->GetComponentTransform();
+	const FVector PlayerLocation = OwnerCharacter->GetActorLocation();
 
-	//Get the forward of the current camera point
-    const FRotator BaseRot = BaseTransform.GetRotation().Rotator();
-    const FRotator YawRotation(0.f, BaseRot.Yaw, 0.f);
+	BezierCurve::FCurveSample Sample;
+	
+	if (!BezierCurve::FindClosestPointXY(
+			CurveActor->GetBuiltBezierCurve(), 
+			CurveToWorld, 
+			PlayerLocation, 
+			Sample))
+	{
+		return;
+	}
 
-	//Get the right of the current camera point
-	const FVector RightDirection = FRotationMatrix(YawRotation).GetUnitAxis(EAxis::Y);
+	const FVector CameraLocation = CurveToWorld.TransformPosition(Sample.Position);
+	const FVector ToPlayer = PlayerLocation - CameraLocation;
 
-	//Calculate if player is in range within camera and is not over camera slider range
-	float TargetOffset = FVector::DotProduct(OwnerCharacter->GetActorLocation() - BaseLocation, RightDirection);
-	TargetOffset = FMath::Clamp(TargetOffset,  -CurrentPoint->MinMaxSliderValue,  CurrentPoint->MinMaxSliderValue);
+	//Inside a 1 cm horizontal dead zone, keep the last valid yaw.
+	if (ToPlayer.SizeSquared2D() > 1.0)
+	{
+		BaseLookYaw = ToPlayer.Rotation().Yaw;
+	}
 
-	//Apply new position
-    const FVector NewLocation = BaseLocation + RightDirection * TargetOffset;
-    PlayerCamera->SetActorLocation(NewLocation);
+	const FRotator StartRotation = PlayerCamera->GetStartCameraTransform().Rotator();
+	
+	const FRotator CameraRotation(
+		StartRotation.Pitch + LookPitchOffset,
+		BaseLookYaw + LookYawOffset,
+		StartRotation.Roll);
+
+	PlayerCamera->SetActorLocationAndRotation(CameraLocation, CameraRotation);
 }

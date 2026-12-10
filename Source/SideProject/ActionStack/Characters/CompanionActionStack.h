@@ -11,23 +11,6 @@ class SIDEPROJECT_API UCompanionActionStack : public UActionStack
 {
 	GENERATED_BODY()
 
-	//FUNCTIONS
-public:
-	//Typed initialization called by the templated factory.
-	void Init(ABaseInteractableCharacter* InOwnerCharacter)
-	{
-		OwnerCharacter = InOwnerCharacter;
-	}
-	
-	//Actions
-	void OnAddActionMoveTo(const FVector& InMoveToLocation);
-	
-	void OnAddActionPickUp();
-	
-	void OnAddActionContinuousMove(const FVector& InMoveToLocation);
-	
-	void OnAddTryToInteractWithWorld();
-	
 	//FIELDS:
 private:
 	UPROPERTY(Transient)

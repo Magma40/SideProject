@@ -15,18 +15,6 @@ class SIDEPROJECT_API UActionArmWave : public UAction
 	
 	//FUNCTIONS:
 public:
-	//Typed initialization called by the templated factory.
-	virtual void Init(ABaseInteractableCharacter* InOwnerCharacter,
-		UMoveArm* InMoveArm,
-		UAnimationCurveSubsystem* InAnimSubsystem,
-		const float InPlayRate)
-	{
-		OwnerCharacter = InOwnerCharacter;
-		MoveArmRef = InMoveArm;
-		AnimSubsystem = InAnimSubsystem;
-		PlayRate = InPlayRate;
-	}
-	
 	virtual void OnBegin(bool bFirstTime) override;
 	
 	virtual void OnUpdate(float DeltaTime) override;
@@ -34,6 +22,9 @@ public:
 	virtual void OnEnd() override;
 	
 	virtual bool IsDone() const override;
+	
+protected:
+	virtual void Init(TInstancedStruct<FActionDependency>& Dependency) override;
 	
 	//FIELDS:
 private:

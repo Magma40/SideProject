@@ -4,7 +4,7 @@
 #include "Core/Subsystems/AnimationCurveSubsystem.h"
 #include "Kismet/GameplayStatics.h"
 #include "Tools/GenericCalls.h"
-#include "WorldObjects/PlayerCamera.h"
+#include "WorldObjects/Camera/PlayerCamera.h"
 
 AInteractionMovingFence::AInteractionMovingFence()
 {

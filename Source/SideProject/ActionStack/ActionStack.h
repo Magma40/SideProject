@@ -2,29 +2,38 @@
 
 #include "CoreMinimal.h"
 #include "UObject/Object.h"
+#include "GlobalStructs/ActionDependency.h"
 #include "ActionStack.generated.h"
 
 DECLARE_LOG_CATEGORY_EXTERN(ActionStackLogCategory, Log, All);
+
+struct FActionDependency;
 
 /// <summary>
 /// Action UObject, this will exist behind the scenes of the game.
 /// This handles all global logic an Action should do.
 /// </summary>
-UCLASS(Abstract) 
+UCLASS(Abstract)
 class SIDEPROJECT_API UAction : public UObject
 {
 	GENERATED_BODY()
 
 public:
-	//Non-templated Create that just creates the object (no typed init)
-	static UAction* CreateGeneric(UObject* Outer, const TSubclassOf<UAction> ActionClass)
+	//Creates the Action type with its dependencies
+	static UAction* CreateAction(UObject* Outer, 
+		const TSubclassOf<UAction> ActionClass,
+		TInstancedStruct<FActionDependency>& Dependency)
 	{
 		if (!IsValid(ActionClass))
 		{
 			return nullptr;
 		}
 		
-		return NewObject<UAction>(Outer, ActionClass);
+		UAction* ConstructedAction = NewObject<UAction>(Outer, ActionClass, NAME_None, RF_Transactional);
+		
+		ConstructedAction->Init(Dependency);
+		
+		return ConstructedAction;
 	}
 	
 	//Gets called once after the action has been pushed onto a stack.
@@ -41,6 +50,10 @@ public:
 	
 	//Check if the current action is allowed to be pushed onto a stack
 	virtual bool CanBeAdded() const { return true; }
+	
+protected:
+	//The dependency struct that will hold all variable needed for this action.
+	virtual void Init(TInstancedStruct<FActionDependency>& Dependency);
 
 	//FIELDS
 protected:
@@ -55,28 +68,6 @@ protected:
 	TArray<TSubclassOf<UAction>> ActionBlockers;
 };
 
-//Templated factory that constructs a UAction-derived object and calls its typed Init(...) method.
-//Requires TAction to derive from UAction and to implement: void Init(Args...).
-template <typename TAction, typename... TArgs>
-TAction* CreateAction(UObject* Outer, TArgs&&... Args)
-{
-	static_assert(TIsDerivedFrom<TAction, 
-		UAction>::Value, 
-		"TAction must derive from UAction");
-
-	//Set outer and GC tracking.
-	TAction* New = NewObject<TAction>(Outer);
-	if (!IsValid(New))
-	{
-		return nullptr;
-	}
-
-	//Call the strongly-typed Init on the created object.
-	New->Init(Forward<TArgs>(Args)...);
-
-	return New;
-}
-
 /// <summary>
 /// Action Stack UObject, this will exist behind the scenes of the game.
 /// This handles all the calls the Action should do.
@@ -88,23 +79,32 @@ class SIDEPROJECT_API UActionStack : public UObject
 	
 	//FUNCTIONS:
 public:
-	//Non-templated Create that just creates the object (no typed init)
-	static UActionStack* CreateGeneric(UObject* Outer, const TSubclassOf<UActionStack> ActionClass)
+	//Creates the ActionStack type with its dependencies
+	static UActionStack* CreateActionStack(UObject* Outer, 
+		const TSubclassOf<UActionStack> ActionStackClass,
+		const TArray<TInstancedStruct<FActionDependency>>& Dependencies)
 	{
-		if (!IsValid(ActionClass))
+		if (!IsValid(ActionStackClass))
 		{
 			return nullptr;
 		}
 		
-		return NewObject<UActionStack>(Outer, ActionClass);
+		UActionStack* ConstructedActionStack = NewObject<UActionStack>(Outer, ActionStackClass, NAME_None, RF_Transactional);
+		
+		ConstructedActionStack->Init(Dependencies);
+		
+		ConstructedActionStack->InitializeBaseActions();
+		
+		return ConstructedActionStack;
 	}
+	
+	//Push an action onto the top of the ActionStack
+	virtual void PushAction(const TSubclassOf<UAction>& InActionClass);
 	
 	//Update the top action in the ActionStack
 	virtual void UpdateActions(float DeltaTime);
-	
-	//Push an action onto the top of the ActionStack
-	virtual void PushAction(UAction& Action);
-	
+
+protected:
 	//Pop an action from the top of the ActionStack
 	virtual void PopAction(UAction& Action);
 	
@@ -114,30 +114,18 @@ public:
 	//Is the ActionStack empty?
 	FORCEINLINE virtual bool IsEmpty() const;
 	
+	virtual void Init(const TArray<TInstancedStruct<FActionDependency>>& Dependencies)
+	{
+		ActionDependencies = Dependencies;	
+	}
+	
+	virtual void InitializeBaseActions() {}
+	
 	//FIELDS:
 private:
 	UPROPERTY(Transient) 
 	TArray<TObjectPtr<UAction>> ActionStack;
+	
+	UPROPERTY(Transient)
+	TArray<TInstancedStruct<FActionDependency>> ActionDependencies;
 };
-
-//Templated factory that constructs a UActionStack-derived object and calls its typed Init(...) method.
-//Requires TActionStack to derive from UActionStack and to implement: void Init(Args...).
-template <typename TActionStack, typename... TArgs>
-TActionStack* CreateActionStack(UObject* Outer, TArgs&&... Args)
-{
-	static_assert(TIsDerivedFrom<TActionStack, 
-		UActionStack>::Value, 
-		"TActionStack must derive from UActionStack");
-
-	//Set outer and GC tracking.
-	TActionStack* New = NewObject<TActionStack>(Outer);
-	if (!IsValid(New))
-	{
-		return nullptr;
-	}
-
-	//Call the strongly-typed Init on the created object.
-	New->Init(Forward<TArgs>(Args)...);
-
-	return New;
-}

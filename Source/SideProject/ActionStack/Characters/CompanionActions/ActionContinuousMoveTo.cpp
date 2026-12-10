@@ -5,6 +5,25 @@
 #include "GameFramework/Pawn.h"
 #include "GameFramework/CharacterMovementComponent.h"
 
+void UActionContinuousMoveTo::Init(TInstancedStruct<FActionDependency>& Dependency)
+{
+	Super::Init(Dependency);
+	
+	FActionInteractionDependency* MutableDependency = Dependency.GetMutablePtr<FActionInteractionDependency>();
+	
+	for (UObject* DependencyOBJ : MutableDependency->ActionDependencies)
+	{
+		if (ABaseInteractableCharacter* FoundChar = Cast<ABaseInteractableCharacter>(DependencyOBJ))
+		{
+			CompanionCharacter = FoundChar;
+		}
+	}
+	
+	ToLocation = MutableDependency->Location;
+	
+	FollowDistance = MutableDependency->MinDistanceBeforeGivingUp;
+}
+
 void UActionContinuousMoveTo::OnUpdate(const float DeltaTime)
 {
 	Super::OnUpdate(DeltaTime);

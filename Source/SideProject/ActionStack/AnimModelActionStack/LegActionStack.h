@@ -4,33 +4,34 @@
 #include "ActionStack/ActionStack.h"
 #include "LegActionStack.generated.h"
 
-class UMoveLeg;
-class ABaseInteractableCharacter;
+class ULimb;
+class UJoint;
 
 UCLASS()
 class SIDEPROJECT_API ULegActionStack : public UActionStack
 {
 	GENERATED_BODY()
-
-	//FUNCTIONS:
+	
 public:
-	void Init(ABaseInteractableCharacter* InOwnerCharacter, 
-		const TArray<UMoveLeg*>& InLegs)
+	void SetLimbs(const TArray<ULimb*>& InLimbs)
 	{
-		OwnerCharacter = InOwnerCharacter;
-		Legs = InLegs;
+		Limbs = InLimbs;
 	}
 	
-	//Actions:
-	void AddMovingAction();
+	void SetJoints(const TArray<UJoint*>& InJoints)
+	{
+		Joints = InJoints;
+	}
 	
-	void AddJumpingAction();
+protected:
+	virtual void Init(const TArray<TInstancedStruct<FActionDependency>>& Dependencies) override;
 	
-	//FIELDS:
+	virtual void InitializeBaseActions() override;
+	
 private:
-	UPROPERTY(Transient)
-	TArray<TObjectPtr<UMoveLeg>> Legs;
+	UPROPERTY()
+	TArray<TObjectPtr<ULimb>> Limbs;
 	
-	UPROPERTY(Transient)
-	TObjectPtr<ABaseInteractableCharacter> OwnerCharacter = nullptr;
+	UPROPERTY()
+	TArray<TObjectPtr<UJoint>> Joints;
 };

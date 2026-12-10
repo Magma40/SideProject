@@ -3,6 +3,25 @@
 #include "Player/BaseInteractableCharacter.h"
 #include "ProcedualAnimation/MoveLeg.h"
 
+void UActionLegJumpingMovement::Init(TInstancedStruct<FActionDependency>& Dependency)
+{
+	Super::Init(Dependency);
+	
+	FActionDependency& MutableDependency = Dependency.GetMutable();
+	
+	for (UObject* DependencyOBJ : MutableDependency.ActionDependencies)
+	{
+		if (ABaseInteractableCharacter* FoundCharacter = Cast<ABaseInteractableCharacter>(DependencyOBJ))
+		{
+			OwnerCharacter = FoundCharacter;
+		}		
+		else if (UMoveLeg* FoundLeg = Cast<UMoveLeg>(DependencyOBJ))
+		{
+			MoveLegsRef.Add(FoundLeg);
+		}
+	}
+}
+
 void UActionLegJumpingMovement::OnBegin(const bool bFirstTime)
 {
 	Super::OnBegin(bFirstTime);

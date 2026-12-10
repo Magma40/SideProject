@@ -4,6 +4,7 @@
 #include "ActionStack/ActionStack.h"
 #include "ActionCameraDefaultMovement.generated.h"
 
+class ACameraManagerMain;
 struct FInputActionValue;
 class AMainCharacter;
 class APlayerCamera;
@@ -15,29 +16,18 @@ class SIDEPROJECT_API UActionCameraDefaultMovement : public UAction
 	
 	//FUNCTIONS:
 public:
-	//Typed initialization called by the templated factory.
-	void Init(AMainCharacter* InOwnerCharacter, 
-		APlayerCamera* InPlayerCamera,
-		APlayerController* InPlayerController,
-		UInputDeviceSubsystem* InInputDeviceSubsystem,
-		const float InRotationLimit,
-		const float InSliderMoveSpeed)
-	{
-		OwnerCharacter = InOwnerCharacter;
-		PlayerCamera = InPlayerCamera;
-		PlayerController = InPlayerController;
-		InputDeviceSubsystem = InInputDeviceSubsystem;
-		RotationLimit = InRotationLimit;
-		SliderMoveSpeed = InSliderMoveSpeed;
-	}
-	
 	virtual void OnBegin(bool bFirstTime) override;
+	
+	virtual void OnUpdate(float DeltaTime) override;
 	
 	virtual bool IsDone() const override { return false; }
 	
 	void LimitLookRangeForCamera(const FInputActionValue& Value);
 	
 	void LimitMoveRangeForCamera();
+	
+protected:
+	virtual void Init(TInstancedStruct<FActionDependency>& Dependency) override;
 	
 	//FIELDS:
 private:
@@ -53,7 +43,16 @@ private:
 	UPROPERTY(Transient)
 	TObjectPtr<UInputDeviceSubsystem> InputDeviceSubsystem = nullptr;
 	
+	UPROPERTY(Transient)
+	TObjectPtr<ACameraManagerMain> CameraManager = nullptr;
+	
 	float RotationLimit = 45.0f;
 	
 	float SliderMoveSpeed = 100.0f;
+	
+	float BaseLookYaw = 0.0f;
+	
+	float LookYawOffset = 0.0f;
+	
+	float LookPitchOffset = 0.0f;
 };

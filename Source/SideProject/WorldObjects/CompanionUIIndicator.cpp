@@ -1,5 +1,5 @@
 #include "CompanionUIIndicator.h"
-#include "PlayerCamera.h"
+#include "Camera/PlayerCamera.h"
 #include "Blueprint/WidgetTree.h"
 #include "Components/CanvasPanel.h"
 #include "Components/CanvasPanelSlot.h"

@@ -2,6 +2,21 @@
 #include "Kismet/GameplayStatics.h"
 #include "ProcedualAnimation/MoveArm.h"
 
+void UActionArmMovingMovement::Init(TInstancedStruct<FActionDependency>& Dependency)
+{
+	Super::Init(Dependency);
+	
+	FActionDependency& MutableDependency = Dependency.GetMutable();
+	
+	for (UObject* DependencyOBJ : MutableDependency.ActionDependencies)
+	{
+		if (UMoveArm* FoundArm = Cast<UMoveArm>(DependencyOBJ))
+		{
+			MoveArmRef = FoundArm;
+		}
+	}
+}
+
 void UActionArmMovingMovement::OnBegin(const bool bFirstTime)
 {
 	Super::OnBegin(bFirstTime);

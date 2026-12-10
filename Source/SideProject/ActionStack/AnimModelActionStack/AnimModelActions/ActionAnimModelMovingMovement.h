@@ -13,18 +13,34 @@ class SIDEPROJECT_API UActionAnimModelMovingMovement : public UAction
 	
 	//FUNCTIONS:
 public:
-	//Typed initialization called by the templated factory.
-	virtual void Init(UMovingModel* InMovingModel)
-	{
-		MovingModel = InMovingModel;
-	}
+	virtual void OnBegin(bool bFirstTime) override;
 	
 	virtual void OnUpdate(float DeltaTime) override;
 	
 	virtual bool IsDone() const override { return false; }
+	
+protected:
+	virtual void Init(TInstancedStruct<FActionDependency>& Dependency) override;
+	
+private:
+	void UpdateHips();
+	
+	float GetHipSway();
 
 	//FIELDS:
 private:
 	UPROPERTY(Transient)
 	TObjectPtr<UMovingModel> MovingModel = nullptr;
+	
+	float BaseHipHeight = 0.0f;
+
+	UPROPERTY() 
+	float HipSwayAmount = 0.1f;
+	
+	UPROPERTY() 
+	float MoveSpeed = 1.0f; 
+	
+	UPROPERTY() 
+	float RotationSpeed = 100.0f;
+	
 };

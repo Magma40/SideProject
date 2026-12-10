@@ -36,6 +36,9 @@ public:
 	
 	virtual bool IsDone() const override;
 	
+protected:
+	virtual void Init(TInstancedStruct<FActionDependency>& Dependency) override;
+	
 	//FIELDS:
 private:
 	UPROPERTY(Transient)

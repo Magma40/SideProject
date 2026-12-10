@@ -54,11 +54,14 @@
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="HighlightingSettingsPerFile">
-    <setting file="cidr-memory-view://24" root0="FORCE_HIGHLIGHTING" />
+    <setting file="cidr-memory-view://26" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Intermediate/Build/Win64/UnrealEditor/Inc/SideProject/UHT/Joint.gen.cpp" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/SideProject.uproject" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/SideProject.Target.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/SideProject/ActionStack/ActionStack.cpp" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/SideProject/ActionStack/ActionStack.h" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Source/SideProject/ActionStack/ActionStacksSubsystem.cpp" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Source/SideProject/ActionStack/ActionStacksSubsystem.h" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/SideProject/ActionStack/AnimModelActionStack/AnimModelActionStack.cpp" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/SideProject/ActionStack/AnimModelActionStack/AnimModelActionStack.h" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/SideProject/ActionStack/AnimModelActionStack/AnimModelActions/ActionAnimModelJumpingMovement.cpp" root0="FORCE_HIGHLIGHTING" />
@@ -98,16 +101,21 @@
     <setting file="file://$PROJECT_DIR$/Source/SideProject/ActionStack/Characters/CompanionActions/ActionMoveTo.h" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/SideProject/ActionStack/Characters/CompanionActions/ActionPickUpItem.h" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/SideProject/ActionStack/Characters/CompanionActions/ActionTryToInteractWithWorld.h" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Source/SideProject/Core/BezierCurve/BezierCurvePreviewComponent.cpp" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Source/SideProject/Core/BezierCurve/BezierCurvePreviewComponent.h" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/SideProject/Core/MainGameMode.h" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/SideProject/Core/MainMode.cpp" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/SideProject/Core/Subsystems/AnimationCurveSubsystem.cpp" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/SideProject/Core/Subsystems/AnimationCurveSubsystem.h" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Source/SideProject/GlobalStructs/ActionDependency.h" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/SideProject/Player/BaseInteractableCharacter.cpp" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/SideProject/Player/BaseInteractableCharacter.h" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/SideProject/Player/CompanionPawn.h" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/SideProject/Player/MainCharacter.cpp" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/SideProject/Player/MainCharacter.h" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/SideProject/Private/CameraPointVisualizerComponent.cpp" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Source/SideProject/ProcedualAnimation/BodyPart.cpp" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Source/SideProject/ProcedualAnimation/BodyPart.h" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/SideProject/ProcedualAnimation/Joint.cpp" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/SideProject/ProcedualAnimation/Joint.h" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/SideProject/ProcedualAnimation/Limb.cpp" root0="FORCE_HIGHLIGHTING" />
@@ -144,14 +152,11 @@
     <setting file="file://$PROJECT_DIR$/Source/SideProject/WorldInteractions/ObjectInteractions/Objects/InteractionMovingMultiple.h" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/SideProject/WorldInteractions/ObjectInteractions/Objects/InteractionMultiple.cpp" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/SideProject/WorldInteractions/ObjectInteractions/Objects/InteractionMultiple.h" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Source/SideProject/WorldObjects/CameraManagerMain.cpp" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Source/SideProject/WorldObjects/CameraManagerMain.h" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/SideProject/WorldObjects/OutOfBoundsCollider.cpp" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Source/SideProject/WorldObjects/PlayerCamera.cpp" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Source/SideProject/WorldObjects/PlayerCamera.h" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Source/SideProject/WorldObjects/PreSwitchCameraPointActor.cpp" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Source/SideProject/WorldObjects/PreSwitchCameraPointActor.h" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Source/SideProject/WorldObjects/SwitchCameraPointActor.cpp" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Source/SideProjectEditor/SideProjectEditor.Build.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Source/SideProjectEditor/SideProjectEditor.cpp" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Source/SideProjectEditor/SideProjectEditor.h" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/../../../../SSDGAMES/EpicGames/UE_5.9/Engine/Source/Developer/ShaderPreprocessor/Private/stb_preprocess/preprocessor.c" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/../../../../SSDGAMES/EpicGames/UE_5.9/Engine/Source/Programs/AutomationTool/Gauntlet/Platform/Windows/Gauntlet.WindowsPGO.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/../../../../SSDGAMES/EpicGames/UE_5.9/Engine/Source/Programs/AutomationTool/Win/RemoteWinSupport.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/../../../../SSDGAMES/EpicGames/UE_5.9/Engine/Source/Programs/Shared/EpicGames.Build/DotnetProjectInfo.cs" root0="FORCE_HIGHLIGHTING" />
@@ -160,7 +165,27 @@
     <setting file="file://$PROJECT_DIR$/../../../../SSDGAMES/EpicGames/UE_5.9/Engine/Source/Programs/UnrealBuildTool/ProjectFiles/Eddie/EddieGenerator.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/../../../../SSDGAMES/EpicGames/UE_5.9/Engine/Source/Programs/UnrealCanvasApp/Source/UnrealCanvasApp/UnrealCanvasApp.Build.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/../../../../SSDGAMES/EpicGames/UE_5.9/Engine/Source/Runtime/Core/Public/Containers/Array.h" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/../../../../SSDGAMES/EpicGames/UE_5.9/Engine/Source/Runtime/Core/Public/Containers/ArrayView.h" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/../../../../SSDGAMES/EpicGames/UE_5.9/Engine/Source/Runtime/Core/Public/Containers/Map.h.inl" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/../../../../SSDGAMES/EpicGames/UE_5.9/Engine/Source/Runtime/CoreUObject/Public/UObject/Class.h" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/../../../../SSDGAMES/EpicGames/UE_5.9/Engine/Source/Runtime/CoreUObject/Public/UObject/Object.h" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/../../../../SSDGAMES/EpicGames/UE_5.9/Engine/Source/Runtime/CoreUObject/Public/UObject/UObjectArray.h" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/../../../../SSDGAMES/EpicGames/UE_5.9/Engine/Source/Runtime/CoreUObject/Public/UObject/UObjectGlobals.h" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/../../../../SSDGAMES/EpicGames/UE_5.9/Engine/Source/Runtime/Engine/Classes/Components/PrimitiveComponent.h" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/../../../../SSDGAMES/EpicGames/UE_5.9/Engine/Source/Runtime/Engine/Classes/Components/SceneComponent.h" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/../../../../SSDGAMES/EpicGames/UE_5.9/Engine/Source/Runtime/Engine/Classes/Engine/SimpleConstructionScript.h" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/../../../../SSDGAMES/EpicGames/UE_5.9/Engine/Source/Runtime/Engine/Classes/GameFramework/Actor.h" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/../../../../SSDGAMES/EpicGames/UE_5.9/Engine/Source/Runtime/Engine/Classes/GameFramework/Character.h" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/../../../../SSDGAMES/EpicGames/UE_5.9/Engine/Source/Runtime/Engine/Classes/GameFramework/InputDeviceSubsystem.h" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/../../../../SSDGAMES/EpicGames/UE_5.9/Engine/Source/Runtime/Engine/Classes/GameFramework/Pawn.h" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/../../../../SSDGAMES/EpicGames/UE_5.9/Engine/Source/Runtime/Engine/Private/Actor.cpp" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/../../../../SSDGAMES/EpicGames/UE_5.9/Engine/Source/Runtime/Engine/Private/Components/ActorComponent.cpp" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/../../../../SSDGAMES/EpicGames/UE_5.9/Engine/Source/Runtime/Engine/Private/Components/SceneComponent.cpp" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/../../../../SSDGAMES/EpicGames/UE_5.9/Engine/Source/Runtime/Engine/Private/SimpleConstructionScript.cpp" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/../../../../SSDGAMES/EpicGames/UE_5.9/Engine/Source/Runtime/Engine/Public/Subsystems/EngineSubsystem.h" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/../../../../SSDGAMES/EpicGames/UE_5.9/Engine/Source/Runtime/Engine/Public/Subsystems/Subsystem.h" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/../../../../SSDGAMES/EpicGames/UE_5.9/Engine/Source/Runtime/Engine/Public/Subsystems/SubsystemCollection.h" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/../../../../SSDGAMES/EpicGames/UE_5.9/Engine/Source/Runtime/Engine/Public/Subsystems/WorldSubsystem.h" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/../../../../SSDGAMES/EpicGames/UE_5.9/Engine/Source/Runtime/Online/XMPP/Public/XmppConnection.h" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/../../../../SSDGAMES/EpicGames/UE_5.9/Engine/Source/Runtime/Online/XMPP/Public/XmppMultiUserChat.h" root0="FORCE_HIGHLIGHTING" />
   </component>
@@ -171,61 +196,61 @@
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000001844841233" />
-      <entry key="MS500" value="1.0449978924868217" />
-      <entry key="S2" value="1.4752970138186994" />
-      <entry key="S5" value="1.969290291394138" />
-      <entry key="S10" value="2.5160835392641294" />
-      <entry key="S30" value="3.3906525551490883" />
-      <entry key="S60" value="3.896650683191868" />
-      <entry key="M2" value="4.324032010718561" />
-      <entry key="M5" value="4.689125765579824" />
-      <entry key="M10" value="4.836646635456811" />
-      <entry key="M15" value="4.889239452687708" />
-      <entry key="M30" value="4.943664426987969" />
-      <entry key="H1" value="4.971605882422714" />
-      <entry key="H2" value="5.06746207300427" />
-      <entry key="H4" value="10.907167893954396" />
-      <entry key="D1" value="521.7372719109857" />
-      <entry key="W1" value="1595.792124410028" />
+      <entry key="MS100" value="2.876563229654508E-23" />
+      <entry key="MS500" value="3.102950052770864E-5" />
+      <entry key="S2" value="0.07463519919216184" />
+      <entry key="S5" value="0.3541420349642265" />
+      <entry key="S10" value="0.5950983405847831" />
+      <entry key="S30" value="0.8416917933129205" />
+      <entry key="S60" value="1.0303825388724261" />
+      <entry key="M2" value="2.7257374193231554" />
+      <entry key="M5" value="10.406640551693512" />
+      <entry key="M10" value="17.5099677851639" />
+      <entry key="M15" value="20.91816104227525" />
+      <entry key="M30" value="25.032457777896056" />
+      <entry key="H1" value="27.39924370295995" />
+      <entry key="H2" value="28.669120730009155" />
+      <entry key="H4" value="29.530916193024638" />
+      <entry key="D1" value="186.11318463412817" />
+      <entry key="W1" value="2337.8484635045256" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="8.824929028455982E-91" />
-      <entry key="S5" value="1.401767960016274E-36" />
-      <entry key="S10" value="1.6661291863351797E-18" />
-      <entry key="S30" value="1.8797869322815593E-6" />
-      <entry key="S60" value="0.001938693123427118" />
-      <entry key="M2" value="0.06226650202478339" />
-      <entry key="M5" value="0.4992478110263349" />
-      <entry key="M10" value="0.9992461414177894" />
-      <entry key="M15" value="1.25928738048567" />
-      <entry key="M30" value="1.5870015703783384" />
-      <entry key="H1" value="1.7815769429086192" />
-      <entry key="H2" value="1.9053999839238385" />
-      <entry key="H4" value="3.2263886193601787" />
-      <entry key="D1" value="84.6565129915968" />
-      <entry key="W1" value="251.18681379135504" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0" />
+      <entry key="S30" value="1.0" />
+      <entry key="S60" value="1.0" />
+      <entry key="M2" value="1.0" />
+      <entry key="M5" value="1.0" />
+      <entry key="M10" value="1.0" />
+      <entry key="M15" value="1.0" />
+      <entry key="M30" value="1.0" />
+      <entry key="H1" value="1.0000000000298273" />
+      <entry key="H2" value="1.00004507254092" />
+      <entry key="H4" value="1.056841263287123" />
+      <entry key="D1" value="31.851955366104725" />
+      <entry key="W1" value="390.50303924507233" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="2.5450824595596227E-4" />
-      <entry key="MS500" value="0.19618000161070823" />
-      <entry key="S2" value="0.9336785322972154" />
-      <entry key="S5" value="1.589308606803529" />
-      <entry key="S10" value="2.2175724735652564" />
-      <entry key="S30" value="3.230743142861197" />
-      <entry key="S60" value="3.804653599681822" />
-      <entry key="M2" value="4.334097717733408" />
-      <entry key="M5" value="5.164743051550092" />
-      <entry key="M10" value="5.823051433960535" />
-      <entry key="M15" value="6.139641016190746" />
-      <entry key="M30" value="6.526025775853961" />
-      <entry key="H1" value="6.750805497299873" />
-      <entry key="H2" value="6.971648162997351" />
-      <entry key="H4" value="14.132594705400777" />
-      <entry key="D1" value="606.3894215197217" />
-      <entry key="W1" value="1846.977080945038" />
+      <entry key="MS100" value="2.0155995561958432E-11" />
+      <entry key="MS500" value="0.0072593712255452185" />
+      <entry key="S2" value="0.315361293382431" />
+      <entry key="S5" value="0.8340171709188662" />
+      <entry key="S10" value="1.253884181532286" />
+      <entry key="S30" value="1.7004335172159968" />
+      <entry key="S60" value="1.9543317910311202" />
+      <entry key="M2" value="3.6786964885094746" />
+      <entry key="M5" value="11.37342519918439" />
+      <entry key="M10" value="18.48685871538015" />
+      <entry key="M15" value="21.900689024709934" />
+      <entry key="M30" value="26.022478709706167" />
+      <entry key="H1" value="28.39389742448474" />
+      <entry key="H2" value="29.666397047323766" />
+      <entry key="H4" value="30.58633051141744" />
+      <entry key="D1" value="217.96306882781707" />
+      <entry key="W1" value="2728.348246559989" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -884,6 +909,9 @@
       <workItem from="1795090917539" duration="20656000" />
       <workItem from="1795112881829" duration="137000" />
       <workItem from="1795113079925" duration="17238000" />
+      <workItem from="1796223988583" duration="979000" />
+      <workItem from="1796225009485" duration="19200000" />
+      <workItem from="1796318886861" duration="48719000" />
     </task>
     <servers />
   </component>

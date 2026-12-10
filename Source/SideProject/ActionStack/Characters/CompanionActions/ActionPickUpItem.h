@@ -13,15 +13,12 @@ class SIDEPROJECT_API UActionPickUpItem : public UAction
 	
 	//FUNCTIONS:
 public:
-	//Typed initialization called by the templated factory.
-	void Init(ABaseInteractableCharacter* InOwnerCharacter)
-	{
-		CompanionCharacter = InOwnerCharacter;
-	}
-	
 	virtual void OnBegin(bool bFirstTime) override;
 	
 	virtual bool IsDone() const override;
+	
+protected:
+	virtual void Init(TInstancedStruct<FActionDependency>& Dependency) override;
 	
 	//FIELDS:
 private:

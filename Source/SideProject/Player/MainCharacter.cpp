@@ -1,20 +1,13 @@
 #include "MainCharacter.h"
-#include "Engine/LocalPlayer.h"
 #include "Components/CapsuleComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
-#include "GameFramework/Controller.h"
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
 #include "InputActionValue.h"
 #include "SideProject.h"
-#include "ActionStack/AnimModelActionStack/AnimModelActionStack.h"
-#include "ActionStack/AnimModelActionStack/ArmActionStack.h"
-#include "ActionStack/AnimModelActionStack/ArmActions/ActionArmHandHolding.h"
-#include "ActionStack/CameraActionStack/CameraActionStack.h"
 #include "Kismet/GameplayStatics.h"
-#include "ProcedualAnimation/MovingModel.h"
-#include "WorldObjects/CameraManagerMain.h"
-#include "WorldObjects/PlayerCamera.h"
+#include "WorldObjects/Camera/CameraManagerMain.h"
+#include "WorldObjects/Camera/PlayerCamera.h"
 
 AMainCharacter::AMainCharacter() : Super()
 {
@@ -124,6 +117,6 @@ void AMainCharacter::RespawnCharacter()
 	}
 
 	//Do camera move transition to player respawn 
-	CameraManagerMain->BaseCameraPoint = TheMainCameraInScene->GetCurrentCameraPoint();
-	CameraManagerMain->CameraActionStack->PushToCameraPointAction(TheMainCameraInScene->GetCurrentCameraPoint(), 1.0f);
+	//CameraManagerMain->BaseCameraPoint = TheMainCameraInScene->GetCurrentCameraPoint();
+	//CameraManagerMain->CameraActionStack->PushToCameraPointAction(TheMainCameraInScene->GetCurrentCameraPoint(), 1.0f);
 }

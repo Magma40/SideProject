@@ -94,7 +94,7 @@ void AFallingSwitchCameraPointActor::OverlapBegin(UPrimitiveComponent* Overlappe
 	//
 	if (TempChar->GetCharacterMovement()->IsFalling())
 	{
-		CameraActionStack->PushToCameraPointAction(FallBackCameraPoint, PlayRate);
+		//CameraActionStack->PushToCameraPointAction(FallBackCameraPoint, PlayRate);
 		
 		CompanionPawn->SetNewRespawnPoint(FallBackCameraPoint->CompanionRoomSpawnPoint);
 		

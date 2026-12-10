@@ -13,12 +13,6 @@ class SIDEPROJECT_API UActionArmMovingMovement : public UAction
 	
 	//FUNCTIONS:
 public:
-	//Typed initialization called by the templated factory.
-	virtual void Init(UMoveArm* InMoveArm)
-	{
-		MoveArmRef = InMoveArm;
-	}
-	
 	virtual void OnBegin(bool bFirstTime) override;
 	
 	virtual void OnUpdate(float DeltaTime) override;
@@ -26,6 +20,9 @@ public:
 	virtual bool IsDone() const override { 	return false; }
 	
 	bool ShouldHoldUpHands() const;
+	
+protected:
+	virtual void Init(TInstancedStruct<FActionDependency>& Dependency) override;
 	
 	//FIELDS:
 private:

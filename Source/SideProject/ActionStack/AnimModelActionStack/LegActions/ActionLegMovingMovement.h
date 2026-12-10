@@ -13,17 +13,14 @@ class SIDEPROJECT_API UActionLegMovingMovement : public UAction
 	
 	//FUNCTIONS:
 public:
-	//Typed initialization called by the templated factory.
-	virtual void Init(const TArray<UMoveLeg*>& InMoveLegs)
-	{
-		MoveLegsRef = InMoveLegs;
-	}
-	
 	virtual void OnBegin(bool bFirstTime) override;
 	
 	virtual void OnUpdate(float DeltaTime) override;
 	
 	virtual bool IsDone() const override { return false; }
+	
+protected:
+	virtual void Init(TInstancedStruct<FActionDependency>& Dependency) override;
 	
 	//FIELDS:
 private:

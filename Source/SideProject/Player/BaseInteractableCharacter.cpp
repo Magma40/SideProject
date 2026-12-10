@@ -1,7 +1,6 @@
 #include "Player/BaseInteractableCharacter.h"
 #include "CompanionPawn.h"
 #include "GameFramework/CharacterMovementComponent.h"
-#include "GameFramework/Controller.h"
 #include "VectorTypes.h"
 #include "Kismet/GameplayStatics.h"
 #include "ProcedualAnimation/MovingModel.h"
@@ -68,9 +67,6 @@ void ABaseInteractableCharacter::Tick(const float DeltaTime)
 			ElapsedTime,
 			PlayRate);
 	
-	MovingModel->GetRightArm()->TargetPose.Position = NewValues.Value.GetLocation();
-	MovingModel->GetRightArm()->TargetPose.Rotation = NewValues.Value.GetRotation();
-	
 	AnimTransforms = NewValues.Key.Key;
 	ElapsedTime = NewValues.Key.Value;
 
@@ -117,25 +113,25 @@ void ABaseInteractableCharacter::TryToPickUpItem()
 		if (!GetWorld()->LineTraceSingleByChannel(HitResult, Start, End, ECC_Visibility,  CollisionParams )) // Only drop if nothing was hit
 		{
 			//Setup drop animation
-			const FTransform Xform = Cast<USceneComponent>(MovingModel->GetRightArm())->GetComponentTransform();
-			
-			FVector HandLocationPos = Xform.InverseTransformPosition(MovingModel->GetRightHand()->GetComponentLocation());
-			
-			AnimTransforms.Add(FTransform(MovingModel->GetRightArm()->TargetPose.Rotation, HandLocationPos));
-			
-			const FVector LastKnowHandLocation = HandLocationPos;
-
-			FVector DropLocation = GetActorLocation() + FVector(0, 0, 50) + (GetActorForwardVector() * 100.0f);
-			FVector DropLocalLocation = Xform.InverseTransformPosition(DropLocation);
-			
-			AnimTransforms.Add(FTransform(MovingModel->GetRightArm()->TargetPose.Rotation, DropLocalLocation));
-			AnimTransforms.Add(FTransform(MovingModel->GetRightArm()->TargetPose.Rotation, LastKnowHandLocation));
+			// const FTransform Xform = Cast<USceneComponent>(MovingModel->GetRightArm())->GetComponentTransform();
+			//
+			// FVector HandLocationPos = Xform.InverseTransformPosition(MovingModel->GetRightHand()->GetComponentLocation());
+			//
+			// AnimTransforms.Add(FTransform(MovingModel->GetRightArm()->TargetPose.Rotation, HandLocationPos));
+			//
+			// const FVector LastKnowHandLocation = HandLocationPos;
+			//
+			// FVector DropLocation = GetActorLocation() + FVector(0, 0, 50) + (GetActorForwardVector() * 100.0f);
+			// FVector DropLocalLocation = Xform.InverseTransformPosition(DropLocation);
+			//
+			// AnimTransforms.Add(FTransform(MovingModel->GetRightArm()->TargetPose.Rotation, DropLocalLocation));
+			// AnimTransforms.Add(FTransform(MovingModel->GetRightArm()->TargetPose.Rotation, LastKnowHandLocation));
 		}
 		return; 
 	}
 
 	//Try to the closest item
-	FVector HandLocation = MovingModel->GetRightHand()->GetComponentLocation();
+	FVector HandLocation = FVector(0.0f); //MovingModel->GetRightHand()->GetComponentLocation();
 	FPickupCandidate Best;
 	
 	TArray<AActor*> InteractableItems; //Gather actors
@@ -185,17 +181,17 @@ void ABaseInteractableCharacter::TryToPickUpItem()
 		//Setup of pickup animation
 		ClosestObject = Best.Object;
 		
-		const FTransform Xform = Cast<USceneComponent>(MovingModel->GetRightArm())->GetComponentTransform();
-		FVector HandLocationPos = Xform.InverseTransformPosition(MovingModel->GetRightHand()->GetComponentLocation());
-		
-		AnimTransforms.Add(FTransform(MovingModel->GetRightArm()->TargetPose.Rotation, HandLocationPos));
-		
-		const FVector LastKnowHandLocation = HandLocationPos;
-		
-		FVector ObjectLocalPos = Xform.InverseTransformPosition(ClosestObject->GetActorLocation());
-		
-		AnimTransforms.Add(FTransform(MovingModel->GetRightArm()->TargetPose.Rotation, ObjectLocalPos));
-		AnimTransforms.Add(FTransform(MovingModel->GetRightArm()->TargetPose.Rotation, LastKnowHandLocation));
+		// const FTransform Xform = Cast<USceneComponent>(MovingModel->GetRightArm())->GetComponentTransform();
+		// FVector HandLocationPos = Xform.InverseTransformPosition(MovingModel->GetRightHand()->GetComponentLocation());
+		//
+		// AnimTransforms.Add(FTransform(MovingModel->GetRightArm()->TargetPose.Rotation, HandLocationPos));
+		//
+		// const FVector LastKnowHandLocation = HandLocationPos;
+		//
+		// FVector ObjectLocalPos = Xform.InverseTransformPosition(ClosestObject->GetActorLocation());
+		//
+		// AnimTransforms.Add(FTransform(MovingModel->GetRightArm()->TargetPose.Rotation, ObjectLocalPos));
+		// AnimTransforms.Add(FTransform(MovingModel->GetRightArm()->TargetPose.Rotation, LastKnowHandLocation));
 
 		if (const ACompanionPawn* CompanionPawn = Cast<ACompanionPawn>(this))
 		{
@@ -232,7 +228,7 @@ void ABaseInteractableCharacter::PickUpItemToHand(AInteractableItemBase* InSpeci
 		return;
 	}
 	
-	ClosestObject->AttachToComponent_Implementation(MovingModel->GetRightHand());
+	//ClosestObject->AttachToComponent_Implementation(MovingModel->GetRightHand());
 	
 	ClosestObject->SetOwnerCharacter(this);
 	
@@ -244,14 +240,14 @@ void ABaseInteractableCharacter::PickUpItemToHand(AInteractableItemBase* InSpeci
 //If the hand to holster distance is acceptable, try to either attach to back holster or deattach item from back holster
 void ABaseInteractableCharacter::TryToInteractWithBackHolster()
 {
-	const float Distance =	UE::Geometry::Distance(
-		MovingModel->GetRightHand()->GetComponentLocation(), 
-		BackHolster->GetComponentLocation());
-	
-	if (Distance > 50)
-	{
-		return;
-	}
+	// const float Distance =	UE::Geometry::Distance(
+	// 	MovingModel->GetRightHand()->GetComponentLocation(), 
+	// 	BackHolster->GetComponentLocation());
+	//
+	// if (Distance > 50)
+	// {
+	// 	return;
+	// }
 	
 	if (IsValid(BackItemHolster) && !IsValid(ItemInHand))
 	{
@@ -318,7 +314,7 @@ void ABaseInteractableCharacter::Jump()
 		return;
 	}
 	
-	MovingModel->SetJumpingAnim();
+	//MovingModel->SetJumpingAnim();
 }
 
 //Respawns the character based on the current room spawn point

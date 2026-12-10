@@ -14,15 +14,10 @@ class SIDEPROJECT_API UActionArmJumpingMovement : public UAction
 	
 	//FUNCTIONS:
 public:
-	//Typed initialization called by the templated factory.
-	virtual void Init(ABaseInteractableCharacter* InOwnerCharacter,
-		UMoveArm* InMoveArm)
-	{
-		OwnerCharacter = InOwnerCharacter;
-		MoveArmRef = InMoveArm;
-	}
-	
 	virtual bool IsDone() const override;
+	
+protected:
+	virtual void Init(TInstancedStruct<FActionDependency>& Dependency) override;
 	
 	//FIELDS:
 private:

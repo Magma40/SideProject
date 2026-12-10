@@ -1,4 +1,4 @@
-#include "WorldObjects/PlayerCamera.h"
+#include "WorldObjects/Camera/PlayerCamera.h"
 #include "Public/CameraPoint.h"
 #include "Kismet/GameplayStatics.h"
 

@@ -15,20 +15,6 @@ class SIDEPROJECT_API UActionArmHandHolding : public UAction
 	
 	//FUNCTIONS:
 public:
-	//Typed initialization called by the templated factory.
-	virtual void Init(ABaseInteractableCharacter* InOwnerCharacter,
-		UMoveArm* InMoveArm, 
-		UAnimationCurveSubsystem* InAnimSubsystem,
-		const FVector& InOtherHandLocation,
-		const float InPlayRate)
-	{
-		OwnerCharacter = InOwnerCharacter;
-		MoveArmRef = InMoveArm;
-		AnimSubsystem = InAnimSubsystem;
-		ToLocation = InOtherHandLocation;
-		PlayRate = InPlayRate;
-	}
-	
 	virtual void OnBegin(bool bFirstTime) override;
 	
 	virtual void OnUpdate(float DeltaTime) override;
@@ -36,6 +22,9 @@ public:
 	virtual void OnEnd() override;
 	
 	virtual bool IsDone() const override { return false; }
+	
+protected:
+	virtual void Init(TInstancedStruct<FActionDependency>& Dependency) override;
 	
 	//FIELDS:
 private:

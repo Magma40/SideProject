@@ -24,6 +24,12 @@ class SIDEPROJECT_API UMoveArm : public USceneComponent
 	UMoveArm();
 
 	//FUNCTIONS:
+public:
+	FORCEINLINE void SetArm(const TArray<USceneComponent*>& InArm)
+	{
+		ArmParts = InArm;
+	}	
+	
 protected:
 	virtual void BeginPlay() override;
 	

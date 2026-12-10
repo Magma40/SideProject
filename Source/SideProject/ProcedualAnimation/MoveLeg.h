@@ -51,6 +51,11 @@ public:
 	{
 		return LiftAmount;
 	}
+	
+	FORCEINLINE void SetLegs(const TArray<USceneComponent*>& InLegs)
+	{
+		LegParts = InLegs;
+	}
 	//~ End Getters & Setters
 	
 protected:

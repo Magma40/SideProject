@@ -1,6 +1,5 @@
 #include "Player/CompanionPawn.h"
 #include "ActionStack/Characters/CompanionActionStack.h"
-#include "Tools/GenericCalls.h"
 #include "WorldInteractions/InteractionManager.h"
 
 void ACompanionPawn::RespawnCharacter()
@@ -30,7 +29,7 @@ void ACompanionPawn::RunLastKnowInteract() const
 		return;
 	}
 	
-	CompanionActionStack->OnAddTryToInteractWithWorld();
-	
-	CompanionActionStack->OnAddActionMoveTo(LastKnownInteractionBehaviour->GetOwner()->GetActorLocation());
+	// CompanionActionStack->OnAddTryToInteractWithWorld();
+	//
+	// CompanionActionStack->OnAddActionMoveTo(LastKnownInteractionBehaviour->GetOwner()->GetActorLocation());
 }

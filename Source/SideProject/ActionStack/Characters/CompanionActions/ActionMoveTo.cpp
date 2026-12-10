@@ -3,6 +3,25 @@
 #include "Navigation/PathFollowingComponent.h"
 #include "Player//BaseInteractableCharacter.h"
 
+void UActionMoveTo::Init(TInstancedStruct<FActionDependency>& Dependency)
+{
+	Super::Init(Dependency);
+	
+	FActionInteractionDependency* MutableDependency = Dependency.GetMutablePtr<FActionInteractionDependency>();
+	
+	for (UObject* DependencyOBJ : MutableDependency->ActionDependencies)
+	{
+		if (ABaseInteractableCharacter* FoundChar = Cast<ABaseInteractableCharacter>(DependencyOBJ))
+		{
+			CompanionCharacter = FoundChar;
+		}
+	}
+	
+	TargetLocation = MutableDependency->Location;
+	
+	MinDistance = MutableDependency->MinDistanceBeforeGivingUp;
+}
+
 void UActionMoveTo::OnBegin(const bool bFirstTime)
 {
 	Super::OnBegin(bFirstTime);

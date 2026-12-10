@@ -3,6 +3,33 @@
 #include "ProcedualAnimation/MoveArm.h"
 #include "Player/BaseInteractableCharacter.h"
 
+void UActionArmToHolster::Init(TInstancedStruct<FActionDependency>& Dependency)
+{
+	Super::Init(Dependency);
+	
+	FActionInterpolationDependency* MutableDependency = Dependency.GetMutablePtr<FActionInterpolationDependency>();
+	
+	for (UObject* DependencyOBJ : MutableDependency->ActionDependencies)
+	{
+		if (ABaseInteractableCharacter* FoundCharacter = Cast<ABaseInteractableCharacter>(DependencyOBJ))
+		{
+			OwnerCharacter = FoundCharacter;
+		}
+		else if (UMoveArm* FoundArm = Cast<UMoveArm>(DependencyOBJ))
+		{
+			MoveArmRef = FoundArm;
+		}
+		else if (UAnimationCurveSubsystem* FoundSubsystem = Cast<UAnimationCurveSubsystem>(DependencyOBJ))
+		{
+			AnimSubsystem = FoundSubsystem;
+		}
+	}
+	
+	AnimTransforms = MutableDependency->ActionTransforms;
+	
+	PlayRate = MutableDependency->ActionPlayRate;
+}
+
 void UActionArmToHolster::OnBegin(const bool bFirstTime)
 {
 	Super::OnBegin(bFirstTime);

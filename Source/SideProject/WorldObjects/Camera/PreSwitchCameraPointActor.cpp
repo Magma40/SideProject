@@ -92,7 +92,7 @@ void APreSwitchCameraPointActor::OverlapBegin(UPrimitiveComponent* OverlappedCom
 			return;
 		}
 		
-		CameraActionStack->PushToCameraPointAction(OutsideAreaCameraPoint, PlayRate);
+		//CameraActionStack->PushToCameraPointAction(OutsideAreaCameraPoint, PlayRate);
 		
 		// if (UActionCameraDefaultMovement* ActionRef = CameraActionStack->GetAction<UActionCameraDefaultMovement>())
 		// {
@@ -105,7 +105,7 @@ void APreSwitchCameraPointActor::OverlapBegin(UPrimitiveComponent* OverlappedCom
 	// 	CameraActionStack->RemoveAction(ActionRef);
 	// }
 	
-	CameraActionStack->PushToCameraPointAction(InsideAreaCameraPoint, PlayRate);
+	//CameraActionStack->PushToCameraPointAction(InsideAreaCameraPoint, PlayRate);
 	
 	// if (UActionCameraDefaultMovement* ActionRef = CameraActionStack->GetAction<UActionCameraDefaultMovement>())
 	// {
@@ -153,7 +153,7 @@ void APreSwitchCameraPointActor::OverlapEnd(UPrimitiveComponent* OverlappedCompo
 	// 	CameraActionStack->RemoveAction(ActionRef);
 	// }
 	
-	CameraActionStack->PushToCameraPointAction(OutsideAreaCameraPoint, PlayRate);
+	//CameraActionStack->PushToCameraPointAction(OutsideAreaCameraPoint, PlayRate);
 	
 	// if (UActionCameraDefaultMovement* ActionRef = CameraActionStack->GetAction<UActionCameraDefaultMovement>())
 	// {

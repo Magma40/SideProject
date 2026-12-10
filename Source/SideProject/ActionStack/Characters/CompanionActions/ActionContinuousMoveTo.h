@@ -37,6 +37,9 @@ public:
 	void StartMove();
 	
 	void OnMoveCompleted(FAIRequestID RequestID, const FPathFollowingResult& Result);
+	
+protected:
+	virtual void Init(TInstancedStruct<FActionDependency>& Dependency) override;
 
 	//FIELDS:
 private:

@@ -1,5 +1,4 @@
 #include "ProcedualAnimation/MoveArm.h"
-#include "Tools/GenericCalls.h"
 
 UMoveArm::UMoveArm()
 {
@@ -8,26 +7,6 @@ UMoveArm::UMoveArm()
 
 void UMoveArm::Init()
 {
-	ArmParts.Empty();
-	ArmParts.Add(this);
-
-	//Get Elbow
-	ArmParts.Add(GenericCalls::FindChildByPrefix(this, TEXT("Elbow_")));
-	
-	if (!IsValid(ArmParts.Last()))
-	{
-		UE_LOG(LogTemp, Error, TEXT("%s:Init - Elbow_ not found or wrong type"),  *StaticClass()->GetName());
-		return;
-	}
-
-	//Get Hand
-	ArmParts.Add(GenericCalls::FindChildByPrefix(ArmParts.Last(), TEXT("Hand_")));
-	
-	if (!IsValid(ArmParts.Last()))
-	{
-		UE_LOG(LogTemp, Error, TEXT("%s:Init - Hand_ not found or wrong type"),  *StaticClass()->GetName());
-		return;
-	}
 }
 
 void UMoveArm::BeginPlay() //And now my heart is beating like the saddest metronome!!

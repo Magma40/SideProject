@@ -18,21 +18,14 @@ class SIDEPROJECT_API UActionMoveTo : public UAction
 
 	//FUNCTIONS:
 public:
-	//Typed initialization called by the templated factory.
-	void Init(ABaseInteractableCharacter* InOwnerCharacter,
-		const FVector& InTargetLocation,
-		const float InMinDistance)
-	{
-		CompanionCharacter = InOwnerCharacter;
-		TargetLocation = InTargetLocation;
-		MinDistance = InMinDistance;
-	}
-	
 	virtual void OnBegin(bool bFirstTime) override;
 	
 	virtual bool IsDone() const override;
 	
 	void OnMoveCompleted(FAIRequestID RequestID, const FPathFollowingResult& Result);
+	
+protected:
+	virtual void Init(TInstancedStruct<FActionDependency>& Dependency) override;
 
 	//FIELDS:
 private:

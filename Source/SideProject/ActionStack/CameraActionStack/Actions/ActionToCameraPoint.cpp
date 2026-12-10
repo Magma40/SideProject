@@ -1,8 +1,39 @@
 #include "ActionStack/CameraActionStack/Actions/ActionToCameraPoint.h"
 #include "Core/Subsystems/AnimationCurveSubsystem.h"
 #include "Public/CameraPoint.h"
-#include "WorldObjects/CameraManagerMain.h"
-#include "WorldObjects/PlayerCamera.h"
+#include "WorldObjects/Camera/CameraManagerMain.h"
+#include "WorldObjects//Camera/PlayerCamera.h"
+
+void UActionToCameraPoint::Init(TInstancedStruct<FActionDependency>& Dependency)
+{
+	Super::Init(Dependency);
+	
+	FActionInterpolationDependency* MutableDependency = Dependency.GetMutablePtr<FActionInterpolationDependency>();
+	
+	for (UObject* DependencyOBJ : MutableDependency->ActionDependencies)
+	{
+		if (APlayerCamera* FoundCamera = Cast<APlayerCamera>(DependencyOBJ))
+		{
+			PlayerCamera = FoundCamera;
+		}
+		else if (ACameraPoint* FoundCameraPoint = Cast<ACameraPoint>(DependencyOBJ))
+		{
+			NewCameraPoint = FoundCameraPoint;
+		}
+		else if (UAnimationCurveSubsystem* FoundSubsystem = Cast<UAnimationCurveSubsystem>(DependencyOBJ))
+		{
+			AnimSubsystem = FoundSubsystem;
+		}
+		else if (ACameraManagerMain* FoundCameraManager = Cast<ACameraManagerMain>(DependencyOBJ))
+		{
+			CameraManager = FoundCameraManager;
+		}
+	}
+	
+	AnimTransforms = MutableDependency->ActionTransforms;
+	
+	PlayRate = MutableDependency->ActionPlayRate;
+}
 
 void UActionToCameraPoint::OnBegin(const bool bFirstTime)
 {
@@ -21,23 +52,23 @@ void UActionToCameraPoint::OnBegin(const bool bFirstTime)
 	const FRotator YawRotation(0.f, BaseRotation.Yaw, 0.f);
 	const FVector RightDirection = FRotationMatrix(YawRotation).GetUnitAxis(EAxis::Y);
 
-	float SliderLimit;
-	float EntryOffset;
+	float SliderLimit = 0.0f;
+	float EntryOffset = 0.0f;
 	
-	if (IsValid(CameraManager->BaseCameraPoint))
-	{
-		SliderLimit = NewCameraPoint->MinMaxSliderValue;
-		EntryOffset = -SliderLimit;
-		CameraManager->BaseCameraPoint = nullptr;
-	}
-	else
-	{
-		SliderLimit = NewCameraPoint->MinMaxSliderValue;
-		const FVector PreviousLocation = PlayerCamera->GetActorLocation();
-		const float Side = FVector::DotProduct(PreviousLocation - BaseLocation,RightDirection);
-
-		EntryOffset = FMath::Clamp(Side,-SliderLimit,SliderLimit);		
-	}
+	// if (IsValid(CameraManager->BaseCameraPoint))
+	// {
+	// 	SliderLimit = NewCameraPoint->MinMaxSliderValue;
+	// 	EntryOffset = -SliderLimit;
+	// 	//CameraManager->BaseCameraPoint = nullptr;
+	// }
+	// else
+	// {
+	// 	SliderLimit = NewCameraPoint->MinMaxSliderValue;
+	// 	const FVector PreviousLocation = PlayerCamera->GetActorLocation();
+	// 	const float Side = FVector::DotProduct(PreviousLocation - BaseLocation,RightDirection);
+	//
+	// 	EntryOffset = FMath::Clamp(Side,-SliderLimit,SliderLimit);		
+	// }
 	
 	const FVector NewLocation = BaseLocation + RightDirection * EntryOffset;
 	const FTransform NewCameraTransform(

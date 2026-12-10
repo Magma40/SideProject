@@ -1,6 +1,34 @@
 #include "ActionStack/AnimModelActionStack/ArmActions/ActionArmHandHolding.h"
 #include "Core/Subsystems/AnimationCurveSubsystem.h"
+#include "Player/BaseInteractableCharacter.h"
 #include "ProcedualAnimation/MoveArm.h"
+
+void UActionArmHandHolding::Init(TInstancedStruct<FActionDependency>& Dependency)
+{
+	Super::Init(Dependency);
+	
+	FActionInterpolationDependency* MutableDependency = Dependency.GetMutablePtr<FActionInterpolationDependency>();
+	
+	for (UObject* DependencyOBJ : MutableDependency->ActionDependencies)
+	{
+		if (ABaseInteractableCharacter* FoundCharacter = Cast<ABaseInteractableCharacter>(DependencyOBJ))
+		{
+			OwnerCharacter = FoundCharacter;
+		}
+		else if (UMoveArm* FoundArm = Cast<UMoveArm>(DependencyOBJ))
+		{
+			MoveArmRef = FoundArm;
+		}
+		else if (UAnimationCurveSubsystem* FoundSubsystem = Cast<UAnimationCurveSubsystem>(DependencyOBJ))
+		{
+			AnimSubsystem = FoundSubsystem;
+		}
+	}
+	
+	AnimTransforms = MutableDependency->ActionTransforms;
+	
+	PlayRate = MutableDependency->ActionPlayRate;
+}
 
 void UActionArmHandHolding::OnBegin(const bool bFirstTime)
 {

@@ -29,6 +29,9 @@ public:
 	virtual void OnEnd() override;
 	
 	virtual bool IsDone() const override;
+	
+protected:
+	virtual void Init(TInstancedStruct<FActionDependency>& Dependency) override;
 
 	//FIELDS:
 private:
