@@ -89,11 +89,12 @@ public:
 			return nullptr;
 		}
 		
-		UActionStack* ConstructedActionStack = NewObject<UActionStack>(Outer, ActionStackClass, NAME_None, RF_Transactional);
+		UActionStack* ConstructedActionStack = NewObject<UActionStack>(Outer, 
+			ActionStackClass, 
+			NAME_None, 
+			RF_Transactional);
 		
 		ConstructedActionStack->Init(Dependencies);
-		
-		ConstructedActionStack->InitializeBaseActions();
 		
 		return ConstructedActionStack;
 	}
@@ -103,6 +104,10 @@ public:
 	
 	//Update the top action in the ActionStack
 	virtual void UpdateActions(float DeltaTime);
+	
+	//Initialize the base action of this ActionStack.
+	//Note that this is called after a single tick.
+	virtual void InitializeBaseActions() {}
 
 protected:
 	//Pop an action from the top of the ActionStack
@@ -114,18 +119,23 @@ protected:
 	//Is the ActionStack empty?
 	FORCEINLINE virtual bool IsEmpty() const;
 	
+	//Get an action inside this ActionStack.
+	template<typename T>
+	T* GetAction() const;
+		
+	//Init the variables needed for this ActionStack.
 	virtual void Init(const TArray<TInstancedStruct<FActionDependency>>& Dependencies)
 	{
 		ActionDependencies = Dependencies;	
 	}
 	
-	virtual void InitializeBaseActions() {}
-	
 	//FIELDS:
 private:
+	//A Stack of actions, ticks only the top Action.
 	UPROPERTY(Transient) 
 	TArray<TObjectPtr<UAction>> ActionStack;
 	
+	//The dependencies that this ActionStack will use for Actions.
 	UPROPERTY(Transient)
 	TArray<TInstancedStruct<FActionDependency>> ActionDependencies;
 };

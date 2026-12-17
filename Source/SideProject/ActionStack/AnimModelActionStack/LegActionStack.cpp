@@ -4,10 +4,19 @@
 #include "ProcedualAnimation/MoveLeg.h"
 #include "ProcedualAnimation/MovingModel.h"
 
+void ULegActionStack::UpdateActions(float DeltaTime)
+{
+	UActionStack::UpdateActions(DeltaTime);
+	
+	check(IsValid(LegToHandle));
+	
+	LegToHandle->UpdateIK(DeltaTime);
+}
+
 void ULegActionStack::Init(const TArray<TInstancedStruct<FActionDependency>>& Dependencies)
 {
 	Super::Init(Dependencies);
-
+	
 	const USceneComponent* Outer = Cast<USceneComponent>(GetOuter());
 	
 	if (!IsValid(Outer))
@@ -16,8 +25,8 @@ void ULegActionStack::Init(const TArray<TInstancedStruct<FActionDependency>>& De
 		
 		return;
 	}
-
-	const AActor* Owner = Outer->GetOwner();
+	
+	AActor* Owner = Outer->GetOwner();
 	
 	if (!IsValid(Owner))
 	{
@@ -26,51 +35,58 @@ void ULegActionStack::Init(const TArray<TInstancedStruct<FActionDependency>>& De
 		return;
 	}
 	
-	UMovingModel* MovingModel = UMovingModel::GetMovingModel(Owner);
-	
-	Joints = MovingModel->GetJoints(this);
-	Limbs = MovingModel->GetLimbs(this);
+	LegToHandle = NewObject<UMoveLeg>(
+		Owner, 
+		NAME_None, 
+		RF_Transactional);
 }
 
 void ULegActionStack::InitializeBaseActions()
 {
-	Super::InitializeBaseActions();
+	UActionStack::InitializeBaseActions();
 	
-	USceneComponent* Outer = Cast<USceneComponent>(GetOuter());
+	check(IsValid(LegToHandle));
 	
-	if (!IsValid(Outer))
+	const UMovingModel* MovingModel = UMovingModel::GetMovingModel(GetOuter());
+	
+	if (!IsValid(MovingModel))
 	{
-		UE_LOG(ActionStackLogCategory, Error, TEXT("%s::InitializeBaseActions() - Could not find Outer"), *GetName())
-		
+		UE_LOG(ActionStackLogCategory, Error, TEXT("%s::Init() - Could not find MovingModel"), *GetName());
+
 		return;
 	}
 	
-	AActor* Owner = Outer->GetOwner();
+	AActor* Owner = MovingModel->GetOwner();
 	
 	if (!IsValid(Owner))
 	{
-		UE_LOG(ActionStackLogCategory, Error, TEXT("%s::InitializeBaseActions() - Could not find Owner"), *GetName())
+		UE_LOG(ActionStackLogCategory, Error, TEXT("%s::InitializeBaseActions() - Could not find Owner"), *GetName());
 		
 		return;
 	}
 	
-	UMoveLeg* Leg = NewObject<UMoveLeg>(
-		Owner, 
-		NAME_None, 
-		RF_Transactional);
-
-	Owner->AddInstanceComponent(Leg);
-	Leg->SetupAttachment(Outer);
+	LegToHandle->SetJoints(MovingModel->GetJoints(this));
+	LegToHandle->SetLimbs(MovingModel->GetLimbs(this));
 	
-	Leg->RegisterComponent();
+	TArray<TObjectPtr<UMoveLeg>> FoundOtherLegs;
 	
-	TArray<USceneComponent*> SceneLimbs;
-	for (UJoint* sc : Joints)
+	for (const FProceduralBodyPart& BodyPart : MovingModel->GetBodyParts())
 	{
-		SceneLimbs.Add(Cast<USceneComponent>(sc));
+		if (ULegActionStack* LegActionStack = Cast<ULegActionStack>(BodyPart.GetActionStack()))
+		{
+			if (LegActionStack != this)
+			{
+				FoundOtherLegs.Add(LegActionStack->GetLegToHandle());
+			}
+		}
 	}
 	
-	Leg->SetLegs(SceneLimbs);
+	LegToHandle->SetOtherLegs(FoundOtherLegs);
 	
 	PushAction(UActionLegMovingMovement::StaticClass());
+	
+	if (UActionLegMovingMovement* MovementAction = GetAction<UActionLegMovingMovement>())
+	{
+		MovementAction->SetMoveLeg(LegToHandle);
+	}
 }

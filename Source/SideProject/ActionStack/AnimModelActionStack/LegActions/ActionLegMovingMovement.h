@@ -13,11 +13,15 @@ class SIDEPROJECT_API UActionLegMovingMovement : public UAction
 	
 	//FUNCTIONS:
 public:
-	virtual void OnBegin(bool bFirstTime) override;
-	
 	virtual void OnUpdate(float DeltaTime) override;
 	
 	virtual bool IsDone() const override { return false; }
+	
+	//TODO: Remove this
+	void SetMoveLeg(UMoveLeg* InLeg)
+	{
+		MoveLegRef = InLeg;
+	}
 	
 protected:
 	virtual void Init(TInstancedStruct<FActionDependency>& Dependency) override;
@@ -25,5 +29,5 @@ protected:
 	//FIELDS:
 private:
 	UPROPERTY(Transient)
-	TArray<TObjectPtr<UMoveLeg>> MoveLegsRef;
+	TObjectPtr<UMoveLeg> MoveLegRef;
 };

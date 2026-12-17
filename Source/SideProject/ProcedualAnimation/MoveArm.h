@@ -1,83 +1,108 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "Components/SceneComponent.h"
+#include "UObject/Object.h"
 #include "MoveArm.generated.h"
 
-USTRUCT(BlueprintType)
-struct FArmsPose
-{
-	GENERATED_BODY()
+class ULimb;
+class UJoint;
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	FVector Position = FVector::ZeroVector;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	FQuat Rotation = FQuat::Identity;
-};
-
-UCLASS(ClassGroup=(Custom), meta=(BlueprintSpawnableComponent))
-class SIDEPROJECT_API UMoveArm : public USceneComponent
+/// <Summary>
+/// Move Arm UObject.
+/// Class that tracks procedural animation for arms.
+/// It uses IK Solution.
+/// Does support several movement variants (e.g. idle, moving, jumping).
+/// <Summary>
+UCLASS()
+class SIDEPROJECT_API UMoveArm : public UObject
 {
 	GENERATED_BODY()
 	
-	UMoveArm();
-
 	//FUNCTIONS:
 public:
-	FORCEINLINE void SetArm(const TArray<USceneComponent*>& InArm)
+	//Update the Ik solution (Call this after ArmPoses has been set).
+	void UpdateIK(float DeltaTime);
+	
+	//Force set the hand transform.
+	//Current arm animation will follow through to match newly applied hand transform.
+	FORCEINLINE void SetToHandTransformLocal(const FTransform& InPose)
 	{
-		ArmParts = InArm;
-	}	
+		TargetPoseLocal = InPose;
+		bHasHandTarget = true;
+	}
 	
-protected:
-	virtual void BeginPlay() override;
+	//Clear the current applied hand transform.
+	//Call this before SetToHandTransformLocal();
+	FORCEINLINE void ClearHandTarget()
+	{
+		bHasHandTarget = false;
+	}
 	
-	virtual void TickComponent(float DeltaTime, 
-		ELevelTick TickType, 
-		FActorComponentTickFunction* ThisTickFunction) override;
-
-	void Init();
+	//~ Begin Getters & Setters
+	//Init function.
+	//Set the joints of this arm,
+	//Initialize the Positions.
+	void SetJoints(const TArray<TObjectPtr<UJoint>>& InJoints);
 	
-	void UpdateIK();
-
+	//Init function.
+	//Set the Limbs of this arm.
+	FORCEINLINE void SetLimbs(const TArray<TObjectPtr<ULimb>>& InLimbs)
+	{
+		Limbs = InLimbs;
+	}
+	
+	//Get the joints that are applied to this arm
+	FORCEINLINE const TArray<UJoint*>& GetJoints() const
+	{
+		return Joints;
+	}
+	
+	//Get the limbs that are applied to this arm.
+	FORCEINLINE const TArray<ULimb*>& GetLimbs() const
+	{
+		return Limbs;
+	}
+	//~ End Getters & Setters
+	
 	//FIELDS:
-public:
-	UPROPERTY()
-	FArmsPose TargetPose = FArmsPose();
+protected:
+	//Maximum amount of iterations the IK solution will try to do before it declares itself as failed tick.
+	UPROPERTY(EditAnywhere, Category = "Leg|IK", meta = (ClampMin = "1"))
+	int32 MaxIKIterations = 16;
 	
-	UPROPERTY()
-	TArray<TObjectPtr<USceneComponent>> ArmParts;
+	//Min amount of distance between old foot location and new foot location.
+	UPROPERTY(EditAnywhere, Category = "Leg|IK", meta = (ClampMin = "0.001"))
+	float IKTolerance = 0.25f; //cm
 	
-	bool bEnableArmConstraints = true;
+private:
+	//Joints of the leg (e.g. Shoulder, Elbow, Hand).
+	UPROPERTY(Transient)
+	TArray<TObjectPtr<UJoint>> Joints;
+	
+	//Limbs between the joints (e.g. UpperArm, ForeArm).
+	UPROPERTY(Transient)
+	TArray<TObjectPtr<ULimb>> Limbs;
+	
+	//Target location and rotations for the hand,
+	//This is local and not world space.
+	UPROPERTY(Transient)
+	FTransform TargetPoseLocal = FTransform::Identity;
+	
+	//The lengths between each joint.
+	UPROPERTY(Transient)
+	TArray<float> SegmentLengths;
+	
+	//The cached directions for each joint.
+	UPROPERTY(Transient)
+	TArray<FVector> RestDirections;
+	
+	//The locations for each joint.
+	UPROPERTY(Transient)
+	TArray<FVector> Points;
+	
+	//The total length of the whole arm.
+	float TotalLength = 0.0f;
+	
+	//Is the arm using forced transform placement?
+	bool bHasHandTarget = false;
 };
-
-static FVector ConstrainSwingTwist( const FVector& RestDirWS, 
-	const FVector& DesiredDirWS,
-	const float MaxSwingDegrees)
-{
-	//Quaternion rotating rest direction → desired direction
-	const FQuat Delta = FQuat::FindBetweenNormals(RestDirWS, DesiredDirWS);
-
-	//Decompose into swing + twist around RestDir
-	FQuat Swing, Twist;
-	Delta.ToSwingTwist(RestDirWS, Swing, Twist);
-
-	//Extract swing angle
-	FVector SwingAxis;
-	float SwingAngle;
-	Swing.ToAxisAndAngle(SwingAxis, SwingAngle);
-
-	//Clamp swing angle
-	const float MaxSwingRad = FMath::DegreesToRadians(MaxSwingDegrees);
-	SwingAngle = FMath::Clamp(SwingAngle, -MaxSwingRad, MaxSwingRad);
-
-	//Rebuild constrained swing
-	Swing = FQuat(SwingAxis, SwingAngle);
-
-	//Combine swing + original twist
-	const FQuat Limited = Swing * Twist;
-
-	//Apply to rest direction
-	return Limited.RotateVector(RestDirWS).GetSafeNormal();
-}

@@ -1,5 +1,6 @@
 #include "ActionStack/AnimModelActionStack/ArmActions/ActionArmMovingMovement.h"
 #include "Kismet/GameplayStatics.h"
+#include "ProcedualAnimation/Joint.h"
 #include "ProcedualAnimation/MoveArm.h"
 
 void UActionArmMovingMovement::Init(TInstancedStruct<FActionDependency>& Dependency)
@@ -17,41 +18,30 @@ void UActionArmMovingMovement::Init(TInstancedStruct<FActionDependency>& Depende
 	}
 }
 
-void UActionArmMovingMovement::OnBegin(const bool bFirstTime)
-{
-	Super::OnBegin(bFirstTime);
-	
-	check(IsValid(MoveArmRef));
-	
-	MoveArmRef->TargetPose.Position = FVector(0,25,  -50);
-	MoveArmRef->TargetPose.Rotation = FRotator(0, 0, 0).Quaternion();
-}
-
 void UActionArmMovingMovement::OnUpdate(const float DeltaTime) 
 {
 	Super::OnUpdate(DeltaTime);
 	
 	check(IsValid(MoveArmRef));
 	
-	MoveArmRef->TargetPose.Position = FVector(0,25,  -50);
-	MoveArmRef->TargetPose.Rotation = FRotator(0, 0, 0).Quaternion();
+	MoveArmRef->SetToHandTransformLocal(FTransform(
+		FRotator(0, 0, 0).Quaternion(),
+		FVector(25,0,  -50)));
 }
 
 bool UActionArmMovingMovement::ShouldHoldUpHands() const
 {
 	check(IsValid(MoveArmRef));
-	check(!MoveArmRef->ArmParts.IsEmpty())
+	check(!MoveArmRef->GetJoints().IsEmpty())
 	
-	MoveArmRef->bEnableArmConstraints = false;
-	
-	const FTransform Xform = MoveArmRef->ArmParts[0]->GetComponentTransform();
+	const FTransform Xform = MoveArmRef->GetJoints()[0]->GetComponentTransform();
 	const FVector StartWorld = Xform.GetLocation();
-	const FVector EndWorld   = Xform.GetLocation() + MoveArmRef->ArmParts[0]->GetRightVector() * 150;
+	const FVector EndWorld   = Xform.GetLocation() + MoveArmRef->GetJoints()[0]->GetRightVector() * 150;
 
 	FHitResult Hit;
 	FCollisionQueryParams Params;
-	Params.AddIgnoredActor(MoveArmRef->ArmParts[0]->GetOwner()->GetParentActor());
-	Params.AddIgnoredActor(MoveArmRef->ArmParts[0]->GetOwner());
+	Params.AddIgnoredActor(MoveArmRef->GetJoints()[0]->GetOwner()->GetParentActor());
+	Params.AddIgnoredActor(MoveArmRef->GetJoints()[0]->GetOwner());
 	TArray<AActor*> ActorsAround;
 	
 	UGameplayStatics::GetAllActorsWithTag (GetWorld(), "HandHeldItem", ActorsAround);
@@ -65,8 +55,9 @@ bool UActionArmMovingMovement::ShouldHoldUpHands() const
 	{
 		const FVector LocalPoint = Xform.InverseTransformPosition(Hit.ImpactPoint);
 		
-		MoveArmRef->TargetPose.Position = LocalPoint;
-		MoveArmRef->TargetPose.Rotation = 	FQuat::FindBetweenNormals( Xform.InverseTransformVector(FVector::UpVector), Xform.InverseTransformVector(Hit.ImpactNormal).GetSafeNormal());
+		MoveArmRef->SetToHandTransformLocal(FTransform(
+		FQuat::FindBetweenNormals(Xform.InverseTransformVector(FVector::UpVector), Xform.InverseTransformVector(Hit.ImpactNormal).GetSafeNormal()),
+		LocalPoint));
 		
 		return true;
 	}

@@ -1,14 +1,53 @@
 #include "ProcedualAnimation/MovingModel.h"
 #include "Joint.h"
 #include "Limb.h"
-#include "ActionStack/ActionStack.h"
 #include "ActionStack/ActionStacksSubsystem.h"
+#include "Tools/GenericCalls.h"
 
 DEFINE_LOG_CATEGORY(ProceduralAnimationLogCategory);
 
 UMovingModel::UMovingModel()
 {
 	PrimaryComponentTick.bCanEverTick = true;
+}
+
+UMovingModel* UMovingModel::GetMovingModel(const UObject* InOuterOrOwner)
+{
+	if (const AActor* ActorRef = Cast<AActor>(InOuterOrOwner))
+	{
+		return ActorRef->GetComponentByClass<UMovingModel>();
+	}
+	else if (const USceneComponent* SceneCompRef = Cast<USceneComponent>(InOuterOrOwner))
+	{
+		if (const AActor* OwnerRef = Cast<AActor>(SceneCompRef->GetOwner()))
+		{
+			return OwnerRef->GetComponentByClass<UMovingModel>();
+		}
+	}
+	
+	FString FailureReason = TEXT("InOBJRef was not valid");
+	
+	if (IsValid(InOuterOrOwner))
+	{
+		FailureReason = FString::Printf(TEXT("Could not find UMovingModel on (%s)"), 
+			*InOuterOrOwner->GetName());
+		
+		if (const USceneComponent* SceneCompRef = Cast<USceneComponent>(InOuterOrOwner))
+		{
+			if (const AActor* OwnerRef = Cast<AActor>(SceneCompRef->GetOwner()))
+			{
+				FailureReason = FString::Printf(TEXT("Could not find UMovingModel on (%s) or its Owner (%s)"), 
+					*InOuterOrOwner->GetName(),
+					*OwnerRef->GetName());
+			}
+		}
+	}
+		
+	UE_LOG(ProceduralAnimationLogCategory, Error, TEXT("%s::GetMovingModel() - Failed To Get Moving Model: \n%s"), 
+		*UMovingModel::StaticClass()->GetName(), 
+		*FailureReason);
+		
+	return nullptr;
 }
 
 #if WITH_EDITOR
@@ -270,14 +309,7 @@ void UMovingModel::BeginPlay()
 	
 	BuildProceduralBodyParts(GetOwner());
 	
-	const UWorld* World = GetWorld();
-	
-	if (!IsValid(World))
-	{
-		return;
-	}
-	
-	UActionStacksSubsystem* ActionStacksSubsystem = World->GetSubsystem<UActionStacksSubsystem>();
+	UActionStacksSubsystem* ActionStacksSubsystem = GenericCalls::GetSubsystem<UActionStacksSubsystem>(this);
 	check(IsValid(ActionStacksSubsystem));
 	
 	for (FProceduralBodyPart& BodyPart : ProceduralBodyParts)
@@ -294,13 +326,13 @@ void UMovingModel::BeginPlay()
 	}
 }
 
-TArray<UJoint*> UMovingModel::GetJoints(const UActionStack* InActionStack)
+TArray<TObjectPtr<UJoint>> UMovingModel::GetJoints(const UActionStack* InActionStack) const
 {
-	for (FProceduralBodyPart& BodyPart : ProceduralBodyParts)
+	for (const FProceduralBodyPart& BodyPart : ProceduralBodyParts)
 	{
 		if (BodyPart.GetActionStack() == InActionStack)
 		{
-			TArray<UJoint*> Joints;
+			TArray<TObjectPtr<UJoint>> Joints;
 	
 			for (UJoint* Joint : BodyPart.GetJoints())
 			{
@@ -311,16 +343,16 @@ TArray<UJoint*> UMovingModel::GetJoints(const UActionStack* InActionStack)
 		}
 	}
 	
-	return TArray<UJoint*>();
+	return TArray<TObjectPtr<UJoint>>();
 }
 	
-TArray<ULimb*> UMovingModel::GetLimbs(const UActionStack* InActionStack)
+TArray<TObjectPtr<ULimb>> UMovingModel::GetLimbs(const UActionStack* InActionStack) const
 {
-	for (FProceduralBodyPart& BodyPart : ProceduralBodyParts)
+	for (const FProceduralBodyPart& BodyPart : ProceduralBodyParts)
 	{
 		if (BodyPart.GetActionStack() == InActionStack)
 		{
-			TArray<ULimb*> Limbs;
+			TArray<TObjectPtr<ULimb>> Limbs;
 	
 			for (ULimb* Limb : BodyPart.GetLimbs())
 			{
@@ -331,5 +363,5 @@ TArray<ULimb*> UMovingModel::GetLimbs(const UActionStack* InActionStack)
 		}
 	}
 	
-	return TArray<ULimb*>();
+	return TArray<TObjectPtr<ULimb>>();
 }

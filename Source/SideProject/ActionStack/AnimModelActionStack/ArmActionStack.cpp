@@ -4,73 +4,49 @@
 #include "ProcedualAnimation/MoveArm.h"
 #include "ProcedualAnimation/MovingModel.h"
 
-void UArmActionStack::Init(const TArray<TInstancedStruct<FActionDependency>>& Dependencies)
+void UArmActionStack::UpdateActions(float DeltaTime)
 {
-	Super::Init(Dependencies);
-
-	const USceneComponent* Outer = Cast<USceneComponent>(GetOuter());
+	UActionStack::UpdateActions(DeltaTime);
 	
-	if (!IsValid(Outer))
-	{
-		UE_LOG(ActionStackLogCategory, Error, TEXT("%s::Init() - Could not find Outer"), *GetName());
-		
-		return;
-	}
-
-	const AActor* Owner = Outer->GetOwner();
+	check(IsValid(ArmToHandle));
 	
-	if (!IsValid(Owner))
-	{
-		UE_LOG(ActionStackLogCategory, Error, TEXT("%s::Init() - Could not find Owner"), *GetName());
-		
-		return;
-	}
-	
-	UMovingModel* MovingModel = UMovingModel::GetMovingModel(Owner);
-	
-	Joints = MovingModel->GetJoints(this);
-	Limbs = MovingModel->GetLimbs(this);
+	ArmToHandle->UpdateIK(DeltaTime);
 }
 
 void UArmActionStack::InitializeBaseActions()
 {
-	Super::InitializeBaseActions();
+	UActionStack::InitializeBaseActions();
 	
-	USceneComponent* Outer = Cast<USceneComponent>(GetOuter());
+	const UMovingModel* MovingModel = UMovingModel::GetMovingModel(GetOuter());
 	
-	if (!IsValid(Outer))
+	if (!IsValid(MovingModel))
 	{
-		UE_LOG(ActionStackLogCategory, Error, TEXT("%s::InitializeBaseActions() - Could not find Outer"), *GetName())
-		
+		UE_LOG(ActionStackLogCategory, Error, TEXT("%s::InitializeBaseActions() - Could not find MovingModel"), *GetName());
+
 		return;
 	}
 	
-	AActor* Owner = Outer->GetOwner();
+	AActor* Owner = MovingModel->GetOwner();
 	
 	if (!IsValid(Owner))
 	{
-		UE_LOG(ActionStackLogCategory, Error, TEXT("%s::InitializeBaseActions() - Could not find Owner"), *GetName())
+		UE_LOG(ActionStackLogCategory, Error, TEXT("%s::InitializeBaseActions() - Could not find Owner"), *GetName());
 		
 		return;
 	}
 	
-	UMoveArm* Arm = NewObject<UMoveArm>(
+	ArmToHandle = NewObject<UMoveArm>(
 		Owner, 
 		NAME_None, 
 		RF_Transactional);
-
-	Owner->AddInstanceComponent(Arm);
-	Arm->SetupAttachment(Outer);
 	
-	Arm->RegisterComponent();
-	
-	TArray<USceneComponent*> SceneLimbs;
-	for (UJoint* sc : Joints)
-	{
-		SceneLimbs.Add(Cast<USceneComponent>(sc));
-	}
-	
-	Arm->SetArm(SceneLimbs);
-	
+	ArmToHandle->SetJoints(MovingModel->GetJoints(this));
+	ArmToHandle->SetLimbs(MovingModel->GetLimbs(this));
+		
 	PushAction(UActionArmMovingMovement::StaticClass());
+	
+	if (UActionArmMovingMovement* MovementAction = GetAction<UActionArmMovingMovement>())
+	{
+		MovementAction->SetMoveArm(ArmToHandle);
+	}
 }

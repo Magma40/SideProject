@@ -210,12 +210,7 @@ class SIDEPROJECT_API UMovingModel : public USceneComponent
 	
 	//FUNCTIONS
 public:
-	static UMovingModel* GetMovingModel(const AActor* InOwner)
-	{
-		return IsValid(InOwner) 
-		? InOwner->GetComponentByClass<UMovingModel>() 
-		: nullptr;
-	}
+	static UMovingModel* GetMovingModel(const UObject* InOuterOrOwner);
 	
 #if WITH_EDITOR
 	virtual void PreEditChange(FProperty* PropertyAboutToChange) override;
@@ -229,9 +224,14 @@ public:
 	void BuildProceduralBodyParts(AActor* InOwner);
 		
 	//~ Begin Getters & Setters
-	TArray<UJoint*> GetJoints(const UActionStack* InActionStack);
+	TArray<TObjectPtr<UJoint>> GetJoints(const UActionStack* InActionStack) const;
 	
-	TArray<ULimb*> GetLimbs(const UActionStack* InActionStack);
+	TArray<TObjectPtr<ULimb>> GetLimbs(const UActionStack* InActionStack) const;
+	
+	const TArray<FProceduralBodyPart>& GetBodyParts() const
+	{
+		return ProceduralBodyParts;
+	}
 	//~ End Getters & Setters
 
 private:

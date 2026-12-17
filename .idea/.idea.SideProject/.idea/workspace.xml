@@ -54,7 +54,7 @@
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="HighlightingSettingsPerFile">
-    <setting file="cidr-memory-view://26" root0="FORCE_HIGHLIGHTING" />
+    <setting file="cidr-memory-view://9" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Intermediate/Build/Win64/UnrealEditor/Inc/SideProject/UHT/Joint.gen.cpp" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/SideProject.uproject" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/SideProject.Target.cs" root0="FORCE_HIGHLIGHTING" />
@@ -152,6 +152,10 @@
     <setting file="file://$PROJECT_DIR$/Source/SideProject/WorldInteractions/ObjectInteractions/Objects/InteractionMovingMultiple.h" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/SideProject/WorldInteractions/ObjectInteractions/Objects/InteractionMultiple.cpp" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/SideProject/WorldInteractions/ObjectInteractions/Objects/InteractionMultiple.h" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Source/SideProject/WorldObjects/Camera/CameraManagerMain.cpp" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Source/SideProject/WorldObjects/Camera/CameraManagerMain.h" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Source/SideProject/WorldObjects/Camera/CameraMovementCurve.cpp" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Source/SideProject/WorldObjects/Camera/CameraMovementCurve.h" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/SideProject/WorldObjects/OutOfBoundsCollider.cpp" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/SideProjectEditor/SideProjectEditor.Build.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/SideProjectEditor/SideProjectEditor.cpp" root0="FORCE_HIGHLIGHTING" />
@@ -164,9 +168,11 @@
     <setting file="file://$PROJECT_DIR$/../../../../SSDGAMES/EpicGames/UE_5.9/Engine/Source/Programs/Shared/EpicGames.BuildGraph/BgDiagnosticDef.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/../../../../SSDGAMES/EpicGames/UE_5.9/Engine/Source/Programs/UnrealBuildTool/ProjectFiles/Eddie/EddieGenerator.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/../../../../SSDGAMES/EpicGames/UE_5.9/Engine/Source/Programs/UnrealCanvasApp/Source/UnrealCanvasApp/UnrealCanvasApp.Build.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/../../../../SSDGAMES/EpicGames/UE_5.9/Engine/Source/Runtime/Core/Private/GenericPlatform/GenericPlatformMath.cpp" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/../../../../SSDGAMES/EpicGames/UE_5.9/Engine/Source/Runtime/Core/Public/Containers/Array.h" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/../../../../SSDGAMES/EpicGames/UE_5.9/Engine/Source/Runtime/Core/Public/Containers/ArrayView.h" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/../../../../SSDGAMES/EpicGames/UE_5.9/Engine/Source/Runtime/Core/Public/Containers/Map.h.inl" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/../../../../SSDGAMES/EpicGames/UE_5.9/Engine/Source/Runtime/Core/Public/Math/TransformVectorized.h" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/../../../../SSDGAMES/EpicGames/UE_5.9/Engine/Source/Runtime/CoreUObject/Public/UObject/Class.h" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/../../../../SSDGAMES/EpicGames/UE_5.9/Engine/Source/Runtime/CoreUObject/Public/UObject/Object.h" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/../../../../SSDGAMES/EpicGames/UE_5.9/Engine/Source/Runtime/CoreUObject/Public/UObject/UObjectArray.h" root0="FORCE_HIGHLIGHTING" />
@@ -188,6 +194,7 @@
     <setting file="file://$PROJECT_DIR$/../../../../SSDGAMES/EpicGames/UE_5.9/Engine/Source/Runtime/Engine/Public/Subsystems/WorldSubsystem.h" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/../../../../SSDGAMES/EpicGames/UE_5.9/Engine/Source/Runtime/Online/XMPP/Public/XmppConnection.h" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/../../../../SSDGAMES/EpicGames/UE_5.9/Engine/Source/Runtime/Online/XMPP/Public/XmppMultiUserChat.h" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/../../../../SSDGAMES/EpicGames/UE_5.9/Engine/Source/ThirdParty/FBX/2020.2/include/fbxsdk/core/fbxsystemunit.h" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="McpProjectServerCommands">
     <commands />
@@ -196,61 +203,61 @@
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="2.876563229654508E-23" />
-      <entry key="MS500" value="3.102950052770864E-5" />
-      <entry key="S2" value="0.07463519919216184" />
-      <entry key="S5" value="0.3541420349642265" />
-      <entry key="S10" value="0.5950983405847831" />
-      <entry key="S30" value="0.8416917933129205" />
-      <entry key="S60" value="1.0303825388724261" />
-      <entry key="M2" value="2.7257374193231554" />
-      <entry key="M5" value="10.406640551693512" />
-      <entry key="M10" value="17.5099677851639" />
-      <entry key="M15" value="20.91816104227525" />
-      <entry key="M30" value="25.032457777896056" />
-      <entry key="H1" value="27.39924370295995" />
-      <entry key="H2" value="28.669120730009155" />
-      <entry key="H4" value="29.530916193024638" />
-      <entry key="D1" value="186.11318463412817" />
-      <entry key="W1" value="2337.8484635045256" />
+      <entry key="MS100" value="1.000000412504965" />
+      <entry key="MS500" value="1.0733892849177258" />
+      <entry key="S2" value="2.7737873592046833" />
+      <entry key="S5" value="6.24680997996975" />
+      <entry key="S10" value="10.495937848028555" />
+      <entry key="S30" value="22.052684986572707" />
+      <entry key="S60" value="37.344338595116625" />
+      <entry key="M2" value="59.156356842349695" />
+      <entry key="M5" value="87.87646653471427" />
+      <entry key="M10" value="108.89922529396999" />
+      <entry key="M15" value="125.84420171539644" />
+      <entry key="M30" value="190.70057133556594" />
+      <entry key="H1" value="401.5924199262905" />
+      <entry key="H2" value="833.1983644249705" />
+      <entry key="H4" value="1338.995834359312" />
+      <entry key="D1" value="2162.1073082414905" />
+      <entry key="W1" value="4539.153043989032" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0" />
-      <entry key="S10" value="1.0" />
-      <entry key="S30" value="1.0" />
-      <entry key="S60" value="1.0" />
-      <entry key="M2" value="1.0" />
-      <entry key="M5" value="1.0" />
-      <entry key="M10" value="1.0" />
-      <entry key="M15" value="1.0" />
-      <entry key="M30" value="1.0" />
-      <entry key="H1" value="1.0000000000298273" />
-      <entry key="H2" value="1.00004507254092" />
-      <entry key="H4" value="1.056841263287123" />
-      <entry key="D1" value="31.851955366104725" />
-      <entry key="W1" value="390.50303924507233" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="3.508739368047577E-87" />
+      <entry key="S5" value="3.921385578246654E-35" />
+      <entry key="S10" value="8.837767597542405E-18" />
+      <entry key="S30" value="3.2957743841481034E-6" />
+      <entry key="S60" value="0.002795170263028948" />
+      <entry key="M2" value="0.1090820832263152" />
+      <entry key="M5" value="1.4486310872607233" />
+      <entry key="M10" value="4.1040128176833734" />
+      <entry key="M15" value="6.630977577956258" />
+      <entry key="M30" value="17.43551665488038" />
+      <entry key="H1" value="47.54038578800796" />
+      <entry key="H2" value="95.13151088924936" />
+      <entry key="H4" value="142.96713867805042" />
+      <entry key="D1" value="230.9252416982557" />
+      <entry key="W1" value="752.1584156085247" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="2.0155995561958432E-11" />
-      <entry key="MS500" value="0.0072593712255452185" />
-      <entry key="S2" value="0.315361293382431" />
-      <entry key="S5" value="0.8340171709188662" />
-      <entry key="S10" value="1.253884181532286" />
-      <entry key="S30" value="1.7004335172159968" />
-      <entry key="S60" value="1.9543317910311202" />
-      <entry key="M2" value="3.6786964885094746" />
-      <entry key="M5" value="11.37342519918439" />
-      <entry key="M10" value="18.48685871538015" />
-      <entry key="M15" value="21.900689024709934" />
-      <entry key="M30" value="26.022478709706167" />
-      <entry key="H1" value="28.39389742448474" />
-      <entry key="H2" value="29.666397047323766" />
-      <entry key="H4" value="30.58633051141744" />
-      <entry key="D1" value="217.96306882781707" />
-      <entry key="W1" value="2728.348246559989" />
+      <entry key="MS100" value="2.088870026084932E-6" />
+      <entry key="MS500" value="0.10088180805089354" />
+      <entry key="S2" value="1.9158632069624741" />
+      <entry key="S5" value="5.49359960316426" />
+      <entry key="S10" value="9.871146872381669" />
+      <entry key="S30" value="21.60749066386912" />
+      <entry key="S60" value="36.96066087204964" />
+      <entry key="M2" value="58.95063316696818" />
+      <entry key="M5" value="89.13188341348119" />
+      <entry key="M10" value="112.88102238380489" />
+      <entry key="M15" value="132.38111021673183" />
+      <entry key="M30" value="208.06531078393" />
+      <entry key="H1" value="449.0606428554877" />
+      <entry key="H2" value="928.2592317610922" />
+      <entry key="H4" value="1481.9084133559713" />
+      <entry key="D1" value="2393.0181330893506" />
+      <entry key="W1" value="5291.306132967521" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -911,7 +918,8 @@
       <workItem from="1795113079925" duration="17238000" />
       <workItem from="1796223988583" duration="979000" />
       <workItem from="1796225009485" duration="19200000" />
-      <workItem from="1796318886861" duration="48719000" />
+      <workItem from="1796318886861" duration="115901000" />
+      <workItem from="1797432023919" duration="13012000" />
     </task>
     <servers />
   </component>

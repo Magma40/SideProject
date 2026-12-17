@@ -13,13 +13,17 @@ class SIDEPROJECT_API UActionArmMovingMovement : public UAction
 	
 	//FUNCTIONS:
 public:
-	virtual void OnBegin(bool bFirstTime) override;
-	
 	virtual void OnUpdate(float DeltaTime) override;
 	
 	virtual bool IsDone() const override { 	return false; }
 	
 	bool ShouldHoldUpHands() const;
+	
+	//TODO: Remove this
+	void SetMoveArm(UMoveArm* InArm)
+	{
+		MoveArmRef = InArm;
+	}
 	
 protected:
 	virtual void Init(TInstancedStruct<FActionDependency>& Dependency) override;

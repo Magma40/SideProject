@@ -179,6 +179,25 @@ bool UActionStack::IsEmpty() const
 	return ActionStack.Num() == 0;
 }
 
+template<typename T>
+T* UActionStack::GetAction() const
+{
+	static_assert(TIsDerivedFrom<T, UAction>::IsDerived, "T must derive from UAction");
+	
+	for (UAction* Action : ActionStack)
+	{
+		if (T* ActionClass = Cast<T>(Action))
+		{
+			return ActionClass;
+		}
+	}
+	
+	UE_LOG(ActionStackLogCategory, Error, TEXT("%s::GetAction() - Failed To Get Action"), 
+		*GetName());
+	
+	return nullptr;
+}
+
 bool UActionStack::Contains(const TSubclassOf<UAction>& InActionClass) const
 {
 	if (!IsValid(InActionClass))

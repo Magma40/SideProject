@@ -50,31 +50,36 @@ void UActionStacksSubsystem::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 	
-	for (const TPair<TObjectPtr<UObject>, TObjectPtr<UActionStack>>& ActionStack : ActionStacks)
+	for (int32 i = FirstTimeActionStacks.Num() - 1; i >= 0; i--)
 	{
-		if (IsValid(ActionStack.Value))
+		if (const TObjectPtr<UActionStack>& ActionStack = FirstTimeActionStacks[i])
 		{
-			ActionStack.Value->UpdateActions(DeltaTime);
+			ActionStack->InitializeBaseActions();
+			FirstTimeActionStacks.RemoveAt(i);
+		}
+	}
+	
+	for (const TObjectPtr<UActionStack>& ActionStack : ActionStacks)
+	{
+		if (IsValid(ActionStack))
+		{
+			ActionStack->UpdateActions(DeltaTime);
 		}	
 	}
 }
 
-void UActionStacksSubsystem::PushNewAction(TSubclassOf<UObject>& InOuterOfActionStack, 
-	TSubclassOf<UActionStack>& InActionStackType, 
+void UActionStacksSubsystem::PushNewAction(TSubclassOf<UActionStack>& InActionStackType, 
 	TSubclassOf<UAction>& InActionType)
 {
-	if (!IsValid(InOuterOfActionStack) ||
-		!IsValid(InActionStackType) ||
+	if (!IsValid(InActionStackType) ||
 		!IsValid(InActionType))
 	{
 		UE_LOG(ActionStackSubsystemLogCategory, Error, 
 			TEXT("%s::PushNewAction() - Failed to push new action \n")
-			TEXT("InOuterOfActionStack - %s \n")
 			TEXT("InActionStackType - %s \n")
 			TEXT("InActionType - %s \n"),
 			
 			*GetName(),
-			IsValid(InOuterOfActionStack) ? TEXT("true") : TEXT("false"),
 			IsValid(InActionStackType) ? TEXT("true") : TEXT("false"),
 			IsValid(InActionType) ? TEXT("true") : TEXT("false")
 			);
@@ -82,36 +87,31 @@ void UActionStacksSubsystem::PushNewAction(TSubclassOf<UObject>& InOuterOfAction
 		return;
 	}
 	
-	for (const TPair<TObjectPtr<UObject>, TObjectPtr<UActionStack>>& ActionStack : ActionStacks)
+	for (const TObjectPtr<UActionStack>& ActionStack : ActionStacks)
 	{
-		const UClass* OuterClass = Cast<UClass>(ActionStack.Key);
-		const UClass* ActionStackClass =  Cast<UClass>(ActionStack.Value);
+		const UClass* ActionStackClass =  Cast<UClass>(ActionStack);
 		
-		if (!IsValid(OuterClass) || 
-			!IsValid(ActionStackClass))
+		if (!IsValid(ActionStackClass))
 		{
 			UE_LOG(ActionStackSubsystemLogCategory, Error, 
 				TEXT("%s::PushNewAction() - Could not cast to correct class \n")
-				TEXT("OuterClass - %s \n")
-				TEXT("ActionStackClass - %s \n"),
+				TEXT("ActionStackClass - %s"),
 					
 				*GetName(),
-				IsValid(OuterClass) ? TEXT("true") : TEXT("false"),
 				IsValid(ActionStackClass) ? TEXT("true") : TEXT("false")
 				);
 		
 			return;
 		}
 		
-		if (OuterClass->IsChildOf(InOuterOfActionStack) && 
-			ActionStackClass->IsChildOf(InActionType))
+		if (ActionStackClass->IsChildOf(InActionType))
 		{
-			ActionStack.Value->PushAction(InActionType);
+			ActionStack->PushAction(InActionType);
 		}
 	}
 }
 
-UActionStack* UActionStacksSubsystem::PushNewActionStack(UObject* InOuterOfActionStack, 
+UActionStack* UActionStacksSubsystem::PushNewActionStack(UObject* InOuterOfActionStack,
 	const TSubclassOf<UActionStack>& ActionStackClass,
 	const TArray<TInstancedStruct<FActionDependency>>& Dependencies)
 {
@@ -135,7 +135,9 @@ UActionStack* UActionStacksSubsystem::PushNewActionStack(UObject* InOuterOfActio
 		ActionStackClass, 
 		Dependencies))
 	{
-		ActionStacks.Add(InOuterOfActionStack, ConstructedActionStack);
+		ActionStacks.Add(ConstructedActionStack);
+		
+		FirstTimeActionStacks.Add(ConstructedActionStack);
 		
 		bShouldTick = true;
 		

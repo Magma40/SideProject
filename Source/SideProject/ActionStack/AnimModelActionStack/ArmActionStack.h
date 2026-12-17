@@ -4,8 +4,7 @@
 #include "ActionStack/ActionStack.h"
 #include "ArmActionStack.generated.h"
 
-class UJoint;
-class ULimb;
+class UMoveArm;
 
 UCLASS()
 class SIDEPROJECT_API UArmActionStack : public UActionStack
@@ -13,25 +12,19 @@ class SIDEPROJECT_API UArmActionStack : public UActionStack
 	GENERATED_BODY()
 	
 public:
-	void SetLimbs(const TArray<ULimb*>& InLimbs)
-	{
-		Limbs = InLimbs;
-	}
+	virtual void UpdateActions(float DeltaTime) override;
 	
-	void SetJoints(const TArray<UJoint*>& InJoints)
+	//~ Begin Getters & Setters
+	FORCEINLINE const TObjectPtr<UMoveArm>& GetArmToHandle() const
 	{
-		Joints = InJoints;
+		return ArmToHandle;
 	}
+	//~ End Getters & Setters
 	
 protected:
-	virtual void Init(const TArray<TInstancedStruct<FActionDependency>>& Dependencies) override;
-	
 	virtual void InitializeBaseActions() override;
-	
+
 private:
-	UPROPERTY()
-	TArray<TObjectPtr<ULimb>> Limbs;
-	
-	UPROPERTY()
-	TArray<TObjectPtr<UJoint>> Joints;
+	UPROPERTY(Transient)
+	TObjectPtr<UMoveArm> ArmToHandle;
 };

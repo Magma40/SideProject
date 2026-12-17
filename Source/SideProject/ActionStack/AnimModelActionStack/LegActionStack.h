@@ -4,6 +4,7 @@
 #include "ActionStack/ActionStack.h"
 #include "LegActionStack.generated.h"
 
+class UMoveLeg;
 class ULimb;
 class UJoint;
 
@@ -13,25 +14,21 @@ class SIDEPROJECT_API ULegActionStack : public UActionStack
 	GENERATED_BODY()
 	
 public:
-	void SetLimbs(const TArray<ULimb*>& InLimbs)
-	{
-		Limbs = InLimbs;
-	}
-	
-	void SetJoints(const TArray<UJoint*>& InJoints)
-	{
-		Joints = InJoints;
-	}
-	
-protected:
-	virtual void Init(const TArray<TInstancedStruct<FActionDependency>>& Dependencies) override;
+	virtual void UpdateActions(float DeltaTime) override;
 	
 	virtual void InitializeBaseActions() override;
 	
-private:
-	UPROPERTY()
-	TArray<TObjectPtr<ULimb>> Limbs;
+	//~ Begin Getters & Setters
+	FORCEINLINE const TObjectPtr<UMoveLeg>& GetLegToHandle() const
+	{
+		return LegToHandle;
+	}
+	//~ End Getters & Setters
 	
-	UPROPERTY()
-	TArray<TObjectPtr<UJoint>> Joints;
+protected:
+	virtual void Init(const TArray<TInstancedStruct<FActionDependency>>& Dependencies) override;
+
+private:
+	UPROPERTY(Transient)
+	TObjectPtr<UMoveLeg> LegToHandle;
 };
